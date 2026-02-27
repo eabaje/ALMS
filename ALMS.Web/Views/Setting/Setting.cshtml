@@ -1,0 +1,237 @@
+﻿@{
+
+
+    ViewBag.Title = "FLIMS|Global Settiings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    /* change border radius for the tab , apply corners on top #428bca */
+
+
+    #exTab1 .tab-content {
+        color: white;
+        background-color: #428bca;
+        padding: 5px 15px;
+    }
+
+    #exTab2 h3 {
+        color: white;
+        background-color: #428bca;
+        padding: 5px 15px;
+    }
+
+    /* remove border radius for the tab */
+
+    #exTab1 .nav-pills > li > a {
+        border-radius: 0;
+    }
+
+    /* change border radius for the tab , apply corners on top*/
+
+    #exTab3 .nav-pills > li > a {
+        border-radius: 4px 4px 0 0;
+    }
+
+    #exTab3 .tab-content {
+        color: white;
+        background-color: transparent;
+        padding: 5px 15px;
+    }
+</style>
+
+
+
+<div id="content33">
+
+
+    <h2>Manage Settings</h2>
+    <div style="background-color:#D8D8D8; height:500px">
+        <div id="exTab3" class="container">
+            <ul class="nav nav-pills">
+                <li class="active">
+                    <a href="#1a" data-toggle="tab">Add Global Setting</a>
+                </li>
+                <li>
+                    <a href="#2a" data-toggle="tab">Edit Global Settings</a>
+                </li>
+                <li>
+                    <a href="#3a" data-toggle="tab">Add Global Variables</a>
+                </li>
+                <li>
+                    <a href="#4a" data-toggle="tab">Manage Global Variable</a>
+                </li>
+            </ul>
+            <hr></hr>
+            <div class="tab-content clearfix">
+                <div class="tab-pane active" id="1a">
+                    <form action="@Url.Action(" AddGlobal", "Setting" )" id="tblGlobal" name="tblGlobal">
+                        <div class="row-fluid" style="height:550px;">
+                            <div class="span18">
+                                <br />
+
+                                <div id="addProjectCollapse1">
+                                    <div class="well borBox form-horizontal">
+
+
+
+                                        <div class="control-group">
+                                            <label for="addProjectName" class="pull-left label label-info span2">Global Type/Category</label>
+                                            <div class="control pull-left">
+                                                <input id="global" name="global" type="text" />
+
+                                            </div>
+                                            &nbsp;
+                                        </div>
+
+
+
+                                        <input id="btnSubmit" type="button" value="Submit" class="btn btn-sharp btn-success" />
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="tab-pane" id="2a">
+
+
+                    <div id="tbl">
+
+
+
+                        <table id='tblProducts' class='table table-striped table-bordered' cellspacing='0' cellpadding='0' border='0'>
+                            <thead  class="bg-blue-tdhead">
+                                <tr style='background:#e4e4e4'>
+                                    <th></th>
+                                    <th><a id="lnkProductID" href="#">Global parameter</a></th>
+                                    <th></th>
+
+
+
+
+
+
+
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                    </div>
+                </div>
+                <div class="tab-pane" id="3a">
+                    <form action="@Url.Action(" AddGlobalVariables","Setting" )" id="tblchdGlobal" name="tblchdGlobal">
+                        <div class="row-fluid" style="height:550px;">
+                            <div class="span18">
+                                <br />
+
+                                <div id="addProjectCollapse1">
+                                    <div class="well borBox form-horizontal">
+
+
+
+                                        <div class="control-group">
+                                            <label for="addProjectName" class="pull-left label label-info span2">Global Type/Category</label>
+                                            <div class="control pull-left">
+                                                <select id="globalID" name="globalID" title="global"></select>
+
+                                            </div>
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="addProjectName" class="pull-left label label-info span2">Label</label>
+                                            <div class="control pull-left">
+                                                <input id="Label" name="Label" type="text" />
+
+                                            </div>
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="addProjectName" class="pull-left label label-info span2">Value</label>
+                                            <div class="control pull-left">
+                                                <input id="value" name="value" type="text" />
+
+                                            </div>
+                                            &nbsp;
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="addProjectName" class="pull-left label label-info span2">Comment</label>
+                                            <div class="control pull-left">
+                                                <input id="txtmultiplier" name="value" type="text" />
+
+                                            </div>
+                                            &nbsp;
+                                        </div>
+
+                                        <input id="Submit1" type="button" value="Submit" class="btn btn-sharp btn-success" />
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+
+
+                    </form>
+                </div>
+                <div class="tab-pane" id="4a">
+                    <table id='tableGlobal' class='table table-striped table-bordered' border='0'>
+                        <thead  class="bg-blue-tdhead">
+                            <tr style='background:#e4e4e4'>
+                                <th></th>
+                                <th><a id="lnkGlobal" href="#">Global parameter</a></th>
+                                <th></th>
+                                <th></th>
+
+
+
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+</div>
+
+
+
+@section script2{
+    
+
+    <script>
+
+
+
+
+    </script>
+
+}
+
+
+
+
+

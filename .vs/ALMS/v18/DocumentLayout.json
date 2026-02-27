@@ -1,0 +1,1418 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\repo\\DotNet\\ALMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\reportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\helper\\dynamicsql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\helper\\dynamicsql.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\report\\filearchive.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\report\\filearchive.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\interfaces\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\interfaces\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\custodycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\custodycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\assetcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\assetcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\jobcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\jobcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\incidentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\incidentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\upload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\upload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\helper\\pagehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\helper\\pagehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\home\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\home\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\report\\certificate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\report\\certificate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\viewjobstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\viewjobstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\report\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\report\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\dto\\custodydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\dto\\custodydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\cocparameter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\cocparameter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\viewjobsampleresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\viewjobsampleresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\custodysamples.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\custodysamples.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\addjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\addjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\viewcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\viewcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\jobreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\jobreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\alms.web.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\alms.web.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\coc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\coc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\jobresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\jobresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\editjob.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\editjob.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\addjobapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\addjobapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\addcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\addcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\_editcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\_editcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\editjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\editjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\editcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\editcustody.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\shared\\_adminmenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\shared\\_adminmenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\repository\\repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\repository\\repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\dbcontexts\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\dbcontexts\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\interfaces\\irepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\interfaces\\irepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\editjobapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\editjobapproval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\viewjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\viewjobresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\custody\\custodysample.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\custody\\custodysample.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\report\\_jobreultreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\report\\_jobreultreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\notifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\notifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\helper\\dbcontexthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\helper\\dbcontexthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\plugins\\datatables\\dt_bootstrap.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\plugins\\datatables\\dt_bootstrap.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\js\\plugins.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\js\\plugins.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\vendors\\datatables\\datatables.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\vendors\\datatables\\datatables.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\category\\viewcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\category\\viewcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\setting\\viewusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\setting\\viewusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\setting\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\setting\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\setting\\setcustomer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\setting\\setcustomer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\shared\\_login1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\shared\\_login1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\job\\viewjobreviewsum.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\job\\viewjobreviewsum.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\controllers\\settingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\controllers\\settingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\helper\\userhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\helper\\userhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\helper\\createdbyupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\helper\\createdbyupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\page\\function.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\page\\function.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\js\\function.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\js\\function.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\js\\pagecustom.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\js\\pagecustom.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\shared\\_login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\shared\\_login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\asset\\viewasset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\asset\\viewasset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\category\\editcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\category\\editcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\dto\\assetgroupdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\dto\\assetgroupdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\css\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\css\\main.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\setting\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\setting\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|e:\\repo\\dotnet\\alms\\alms.infrastructure\\dbinitializer\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C4A10B99-B027-4CB2-BF61-11C28C00372B}|ALMS.Infrastructure\\ALMS.Infrastructure.csproj|solutionrelative:alms.infrastructure\\dbinitializer\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|e:\\repo\\dotnet\\alms\\alms.core\\interfaces\\idbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E4E3975-CFDC-4028-B49B-A0335774ADD7}|ALMS.Core\\ALMS.Core.csproj|solutionrelative:alms.core\\interfaces\\idbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\maintenance\\addmaintenance.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\maintenance\\addmaintenance.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\views\\asset\\addasset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\views\\asset\\addasset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\page\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\page\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\assets\\js\\print.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\assets\\js\\print.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|e:\\repo\\dotnet\\alms\\alms.web\\wwwroot\\js\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BA078A75-2062-4587-8BDC-FEA978565F49}|ALMS.Web\\ALMS.Web.csproj|solutionrelative:alms.web\\wwwroot\\js\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DynamicSQL.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\DynamicSQL.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Helper\\DynamicSQL.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\DynamicSQL.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Helper\\DynamicSQL.cs",
+              "ViewState": "AgIAAAEBAAAAAAAAAAAAAAsBAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T14:55:51.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FileArchive.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\FileArchive.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Report\\FileArchive.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\FileArchive.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Report\\FileArchive.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-27T13:15:59.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReportController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\ReportController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\ReportController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\ReportController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\ReportController.cs",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAcwN4AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T21:55:54.536Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PageHelper.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\PageHelper.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Helper\\PageHelper.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\PageHelper.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Helper\\PageHelper.cs",
+              "ViewState": "AgIAAOMBAAAAAAAAAAAWwLkBAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-24T16:15:14.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Job.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Job.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\Job.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Job.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\Job.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAwDwAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T03:08:00.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Repository\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Repository\\UnitOfWork.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Repository\\UnitOfWork.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Repository\\UnitOfWork.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAcwHEAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T04:47:35.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AssetController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\AssetController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\AssetController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\AssetController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\AssetController.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAIwMoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T20:26:00.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CustodyController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\CustodyController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\CustodyController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\CustodyController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\CustodyController.cs",
+              "ViewState": "AgIAADcBAAAAAAAAAAAuwGIBAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T15:30:22.851Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IncidentController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\IncidentController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\IncidentController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\IncidentController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\IncidentController.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAwwGsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T13:13:25.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IUnitOfWork.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IUnitOfWork.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Interfaces\\IUnitOfWork.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IUnitOfWork.cs",
+              "RelativeToolTip": "ALMS.Core\\Interfaces\\IUnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T03:57:06.75Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ViewJobStatus.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobStatus.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\ViewJobStatus.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobStatus.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\ViewJobStatus.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T13:12:04.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADoAAAAAAAAAAAAmwF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-17T20:32:11.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "JobController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\JobController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\JobController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\JobController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\JobController.cs",
+              "ViewState": "AgIAAMcCAAAAAAAAAAAIwOgCAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T17:41:03.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\AccountController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABgBAAAAAAAAAAAowPYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:33:55.378Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\Index.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Report\\Index.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\Index.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Report\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T14:41:19.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Certificate.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\Certificate.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Report\\Certificate.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\Certificate.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Report\\Certificate.cshtml",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAWwHAAAAB+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T15:36:30.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\HomeController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAWwDIAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T15:53:07.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Home\\Index.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAPcBAAAAAAAAAAAAAP0BAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T15:56:11.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Upload.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Upload.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\Upload.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Upload.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\Upload.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T16:04:32.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\CategoryController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\CategoryController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\CategoryController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\CategoryController.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAowEQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T03:02:37.475Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Home\\Error.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Home\\Error.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Home\\Error.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Home\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-18T17:04:13.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "CustodySamples.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\CustodySamples.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\CustodySamples.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\CustodySamples.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\CustodySamples.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACYAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T03:58:42.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Program.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Program.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Program.cs",
+              "RelativeToolTip": "ALMS.Web\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T15:11:16.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "CoCParameter.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\CoCParameter.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\CoCParameter.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\CoCParameter.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\CoCParameter.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAawBoAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-01T20:45:28.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ViewJobSampleResult.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobSampleResult.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\ViewJobSampleResult.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobSampleResult.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\ViewJobSampleResult.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAswNMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-25T23:07:59.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ViewCustody.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\ViewCustody.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\ViewCustody.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\ViewCustody.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\ViewCustody.cshtml",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAswC4AAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-13T19:09:00.3Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "JobReview.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\JobReview.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\JobReview.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\JobReview.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\JobReview.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA5wCkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-21T16:28:29.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CustodyDTO.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\DTO\\CustodyDTO.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\DTO\\CustodyDTO.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\DTO\\CustodyDTO.cs",
+              "RelativeToolTip": "ALMS.Web\\DTO\\CustodyDTO.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAzwGgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T00:49:49.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ALMS.Web",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\ALMS.Web.csproj",
+              "RelativeDocumentMoniker": "ALMS.Web\\ALMS.Web.csproj",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\ALMS.Web.csproj",
+              "RelativeToolTip": "ALMS.Web\\ALMS.Web.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-24T00:44:44.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "CoC.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\CoC.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\CoC.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\CoC.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\CoC.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAA4wBgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-21T16:40:46.939Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "AddJobResult.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\AddJobResult.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\AddJobResult.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\AddJobResult.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\AddJobResult.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAswBsAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T14:20:53.169Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "JobResult.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\JobResult.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\JobResult.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\JobResult.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\JobResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-21T16:29:58.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\appsettings.json",
+              "RelativeDocumentMoniker": "ALMS.Web\\appsettings.json",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\appsettings.json",
+              "RelativeToolTip": "ALMS.Web\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-29T15:09:30.994Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AddJobApproval.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\AddJobApproval.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\AddJobApproval.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\AddJobApproval.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\AddJobApproval.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACEAAAB1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T15:04:52.031Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "EditJob.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJob.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\EditJob.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJob.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\EditJob.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAAC4AAABvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-18T13:10:42.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AddCustody.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\AddCustody.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\AddCustody.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\AddCustody.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\AddCustody.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAMBAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-24T16:31:39.108Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "_EditCustody.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\_EditCustody.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\_EditCustody.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\_EditCustody.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\_EditCustody.cshtml",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAswDoAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T23:15:23.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "EditJobResult.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJobResult.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\EditJobResult.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJobResult.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\EditJobResult.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAswCYAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T23:12:33.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "EditCustody.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\EditCustody.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\EditCustody.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\EditCustody.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\EditCustody.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABoAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-15T22:36:09.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "_AdminMenu.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_AdminMenu.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Shared\\_AdminMenu.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_AdminMenu.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Shared\\_AdminMenu.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-21T16:02:21.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "style.css",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\css\\style.css",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\css\\style.css",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\css\\style.css",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\css\\style.css",
+              "ViewState": "AgIAAC4BAAAAAAAAAAAAAMwBAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-02T00:13:28.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\DbContexts\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\DbContexts\\ApplicationDbContext.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\DbContexts\\ApplicationDbContext.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\DbContexts\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAAB8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T20:59:38.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Repository.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Repository\\Repository.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Repository\\Repository.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Repository\\Repository.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Repository\\Repository.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwCIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-16T21:26:05.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "jquery-ui-1.10.2.custom.min.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\plugins\\jquery-ui\\jquery-ui-1.10.2.custom.min.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABDZwEAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-18T18:21:15.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "IRepository.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IRepository.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Interfaces\\IRepository.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IRepository.cs",
+              "RelativeToolTip": "ALMS.Core\\Interfaces\\IRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-18T20:04:45.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "EditJobApproval.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJobApproval.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\EditJobApproval.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\EditJobApproval.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\EditJobApproval.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-18T15:20:12.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "CustodySample.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\CustodySample.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Custody\\CustodySample.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Custody\\CustodySample.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Custody\\CustodySample.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABMAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-15T21:30:19.817Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "ViewJobResult.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobResult.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\ViewJobResult.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobResult.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\ViewJobResult.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T03:58:17.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\Index.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\Index.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\Index.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\Index.cshtml",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAALoAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-15T23:36:57.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Notifications.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Notifications.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\Notifications.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\Notifications.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\Notifications.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T02:59:57.307Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "_JobReultReport.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\_JobReultReport.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Report\\_JobReultReport.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Report\\_JobReultReport.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Report\\_JobReultReport.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAwEYAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T03:11:38.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "DbContextHelper.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\DbContextHelper.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Helper\\DbContextHelper.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\DbContextHelper.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Helper\\DbContextHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-16T20:43:15.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "plugins.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\plugins.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\js\\plugins.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\plugins.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\js\\plugins.js",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAAAFABAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-21T15:01:02.13Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "app.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\app.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\js\\app.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\app.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\js\\app.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-21T16:16:00.987Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "DT_bootstrap.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\datatables\\DT_bootstrap.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\plugins\\datatables\\DT_bootstrap.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\datatables\\DT_bootstrap.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\plugins\\datatables\\DT_bootstrap.js",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-14T21:19:14.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "datatables.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\vendors\\DataTables\\datatables.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\vendors\\DataTables\\datatables.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\vendors\\DataTables\\datatables.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\vendors\\DataTables\\datatables.js",
+              "ViewState": "AgIAAMUoAAAAAAAAAAAAAM0oAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-14T17:09:34.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ViewUsers.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\ViewUsers.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Setting\\ViewUsers.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\ViewUsers.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Setting\\ViewUsers.cshtml",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAUwIgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-28T17:54:44.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\Index.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Setting\\Index.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\Index.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Setting\\Index.cshtml",
+              "ViewState": "AgIAALQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-12T15:11:31.665Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "UserHelper.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\UserHelper.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Helper\\UserHelper.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\UserHelper.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Helper\\UserHelper.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAswB8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-04T20:27:41.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "CreatedByUpdater.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\CreatedByUpdater.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\Helper\\CreatedByUpdater.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\Helper\\CreatedByUpdater.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\Helper\\CreatedByUpdater.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAWwDUAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T00:47:55.294Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "ViewCategory.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Category\\ViewCategory.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Category\\ViewCategory.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Category\\ViewCategory.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Category\\ViewCategory.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEwAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-01T23:19:20.341Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "profile.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Account\\profile.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Account\\profile.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Account\\profile.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Account\\profile.cshtml",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-12T15:03:26.08Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "SetCustomer.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\SetCustomer.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Setting\\SetCustomer.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\SetCustomer.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Setting\\SetCustomer.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-12T15:10:28.398Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "_Login1.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Login1.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Shared\\_Login1.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Login1.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Shared\\_Login1.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEMAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T13:52:22.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "SettingController.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\SettingController.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\Controllers\\SettingController.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Controllers\\SettingController.cs",
+              "RelativeToolTip": "ALMS.Web\\Controllers\\SettingController.cs",
+              "ViewState": "AgIAAFACAAAAAAAAAAAAADoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T17:09:02.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Account\\Login.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAB4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T13:51:50.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "ViewJobReviewSum.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobReviewSum.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Job\\ViewJobReviewSum.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Job\\ViewJobReviewSum.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Job\\ViewJobReviewSum.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAG0AAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-08T16:42:22.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "main.css",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\css\\main.css",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\css\\main.css",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\css\\main.css",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\css\\main.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-02T00:13:18.811Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "ViewAsset.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Asset\\ViewAsset.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Asset\\ViewAsset.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Asset\\ViewAsset.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Asset\\ViewAsset.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-02T03:00:01.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "_Login.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Login.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Shared\\_Login.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Shared\\_Login.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Shared\\_Login.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T13:52:20.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "function.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\function.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\js\\function.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\function.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\js\\function.js",
+              "ViewState": "AgIAAG4DAAAAAAAAAAAuwJgDAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-03T13:53:39.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "pagecustom.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\pagecustom.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\js\\pagecustom.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\pagecustom.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\js\\pagecustom.js",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-20T14:26:07.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "function.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\page\\function.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\page\\function.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\page\\function.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\page\\function.js",
+              "ViewState": "AgIAAEYAAAAAAAAAAAD4v1EAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-21T16:10:08.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "login.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\login.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\js\\login.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\login.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\js\\login.js",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-03T13:53:15.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "EditCategory.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Category\\EditCategory.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Category\\EditCategory.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Category\\EditCategory.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Category\\EditCategory.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-02T03:01:53.786Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "AssetGroupDTO.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\DTO\\AssetGroupDTO.cs",
+              "RelativeDocumentMoniker": "ALMS.Web\\DTO\\AssetGroupDTO.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\DTO\\AssetGroupDTO.cs",
+              "RelativeToolTip": "ALMS.Web\\DTO\\AssetGroupDTO.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAA5wDAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T03:32:28.604Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\DbInitializer\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "ALMS.Infrastructure\\DbInitializer\\DbInitializer.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Infrastructure\\DbInitializer\\DbInitializer.cs",
+              "RelativeToolTip": "ALMS.Infrastructure\\DbInitializer\\DbInitializer.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAYwCoAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T15:03:35.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "AddAsset.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Asset\\AddAsset.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Asset\\AddAsset.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Asset\\AddAsset.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Asset\\AddAsset.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAAAI0AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T18:02:37.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "EditUser.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\EditUser.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Setting\\EditUser.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Setting\\EditUser.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Setting\\EditUser.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-17T17:42:01.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "AuditLog.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\AuditLog.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\AuditLog.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\AuditLog.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\AuditLog.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA2wB4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T22:58:48.882Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "User.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\User.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Models\\User.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Models\\User.cs",
+              "RelativeToolTip": "ALMS.Core\\Models\\User.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAYwGgAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-17T17:42:32.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "jquery.noty.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\plugins\\noty\\jquery.noty.js",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-21T16:22:30.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "IDbInitializer.cs",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IDbInitializer.cs",
+              "RelativeDocumentMoniker": "ALMS.Core\\Interfaces\\IDbInitializer.cs",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Core\\Interfaces\\IDbInitializer.cs",
+              "RelativeToolTip": "ALMS.Core\\Interfaces\\IDbInitializer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T17:42:17.248Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "AddMaintenance.cshtml",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Maintenance\\AddMaintenance.cshtml",
+              "RelativeDocumentMoniker": "ALMS.Web\\Views\\Maintenance\\AddMaintenance.cshtml",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\Views\\Maintenance\\AddMaintenance.cshtml",
+              "RelativeToolTip": "ALMS.Web\\Views\\Maintenance\\AddMaintenance.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAGwAAACGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-22T13:20:03.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "print.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\print.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\js\\print.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\js\\print.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\js\\print.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-21T15:01:00.754Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "page.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\page\\page.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\assets\\page\\page.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\assets\\page\\page.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\assets\\page\\page.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-20T14:26:58.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "page.js",
+              "DocumentMoniker": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\page.js",
+              "RelativeDocumentMoniker": "ALMS.Web\\wwwroot\\js\\page.js",
+              "ToolTip": "E:\\repo\\DotNet\\ALMS\\ALMS.Web\\wwwroot\\js\\page.js",
+              "RelativeToolTip": "ALMS.Web\\wwwroot\\js\\page.js",
+              "ViewState": "AgIAACUAAAAAAAAAAAAAAAAAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-20T14:25:11.469Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

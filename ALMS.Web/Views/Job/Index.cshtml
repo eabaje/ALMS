@@ -1,0 +1,539 @@
+﻿@model IEnumerable<ALMS.Core.Models.Job>
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "Job Start Up Listing";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/assets/css/plugins/jquery-ui.css")">
+
+
+
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info"><h4>Below is a list of all job start up entries</h4>  
+                                      <ul>
+                                          <li>Edit and delete Job Entries</li>
+                                          <li>Create and Upload Job result</li>
+                                          <li>Track job and Approve</li>
+                                          <li>Assign Jobs to Personnel</li>
+
+                                      </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+
+            <div class="widget-content no-padding">
+                @if (Model != null)
+                {
+
+                    <table id="tblJob" class="table table-striped table-bordered table-hover table-checkable dataTable" data-horizontal-width="100%">
+                        <thead  class="bg-blue-tdhead">
+
+                            <tr>
+                                <th>
+                                    
+                                </th>
+                                <th>
+                                    Project Id
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ProjectId)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.JobStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AssignedTo)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Analysis)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AnalysisMethod)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovalStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovalDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.PercentageComplete)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DaysLeft)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.EndDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Comment)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.FileName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CreatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CreatedOn)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UpdatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UpdatedOn)
+                                </th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                            <tr>
+                                <td>
+                                     <img src="@Url.Content("~/assets/img/details_open.png")"
+                                   
+                                         rel="@item.ProjectId" alt="expand/collapse" title="Click to view Job Results">
+                                </td>
+                                <td>
+                                    <a title="Click to see Job Status" href="/Job/ViewJobStatus/?prj=@item.ProjectId">
+                                        @item.ProjectId
+                                    </a>
+                                </td>
+                                <td>
+                                    <a title="Click to see Job Status" href="/Job/ViewJobStatus/?prj=@item.ProjectId">
+                                        @await ViewBag.getProjectTitle(@item.ProjectId)
+                                    </a>
+                                </td>
+                                <td>
+                                    @{
+                                        var s = PageHelper.GetDescription<JobStatus>(item.JobStatus);
+                                            var titleTask = await ViewBag.getProjectTitle(item.ProjectId);
+                                            var title = titleTask != null ? titleTask : string.Empty;
+                                            var f = "/Uploads/" + PageHelper.RemoveWhitespace(title ?? string.Empty);
+
+                                    }
+
+                                    @s
+                                </td>
+                                <td>
+                                    @await ViewBag.getEmpName(item.AssignedTo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Analysis)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AnalysisMethod)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ApprovalStatus)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ApprovalDate)
+                                </td>
+                                <td>
+                                    @await ViewBag.getEmpName(item.ApprovedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PercentageComplete)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DaysLeft)
+                                </td>
+                                <td>
+                                    @item.EndDate
+                                </td>
+                                <td>
+                                    @item.Comment
+                                </td>
+                                <td>
+                                    <a title="Download File" href="/Setting/DownloadFile/?folder=@f&fName=@item.FileName">
+                                        @Html.DisplayFor(modelItem => item.FileName)
+                                    </a>
+                                </td>
+                                @*@ViewBag.getFileURL(@item.ProjectId, @ViewBag.getProjectTitle(@item.ProjectId))*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                </td>
+                                <td>
+                                    <ul class="table-controls">
+                                        <li><a href="/Job/EditJob/?id=@item.JobId" class="btn btn-sm" title="Edit Job"><i class="icon-pencil"></i></a> </li>
+                                        <li><a href="/Job/AddJobApproval/?prj=@item.ProjectId" class="btn btn-sm" title="Add Job Approval"><i class="icon-gears"></i></a> </li>
+                                        <li><a href="/Job/AddJobResult/?prj=@item.ProjectId" class="btn btn-sm" title="Add Job Result"><i class="icon-plus"></i></a> </li>
+                                        <li><a href="javascript:void(0);" id="@item.JobId" rel="@item.ProjectId" onclick="UploadJob(this,'@await ViewBag.getProjectTitle(@item.ProjectId)')" class="btn btn-sm" title="Upload Job Result"><i class="icon-upload"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.JobId" rel="@item.ProjectId" onclick="AssignStaff(this)" title="Assign staff to project"><i class="icon-user"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.JobId" rel="Jobs" onclick="delbyUrl(this,'JobId')" title="Delete"><i class="icon-trash"></i></a> </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            }
+
+
+                        </tbody>
+                    </table>
+
+
+                }
+                else
+                {
+
+                    <p class="alert alert-info"> No Result Returned! </p>
+
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="myModal1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Fill in the required information</h4>
+                </div>
+                @using (Html.BeginForm("AssignJob", "Job", FormMethod.Post, new { name = "Assign", id = "Assign" }))
+
+                {
+                    <div class="modal-body">
+
+
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal row-border">
+                            <input id="hdPrj" name="hdPrj" type="hidden" value="" class="form-control" />
+                            <input id="hdJobId" name="hdJobId" type="hidden" value="" class="form-control" />
+                            <input id="hdAssignedTo" name="hdAssignedTo" type="hidden" value="" class="form-control" />
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+                            <div class="form-group">
+
+                                <label class="col-md-4 control-label">Choose Approver/Assigned Type:</label>
+                                <div class="col-md-8">
+
+
+                                    <select id="StaffType" name="StaffType" class="form-control ">
+                                        <option value="assign">Assigned To </option>
+                                        <option value="approve">Approved By  </option>
+                                    </select>
+
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label class="col-md-4 control-label">To who:</label>
+                                <div class="col-md-8">
+
+
+                                    <select id="AssignedTo" name="AssignedTo" class=" form-control  " rel="sample">
+                                        <option>Select </option>
+
+                                        @foreach (var item in ViewBag.EmpList)
+                                        {
+
+
+
+
+                                            <option value="@item.Value">
+
+                                                @item.Text
+                                            </option>
+                                        }
+
+
+
+                                    </select>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <input id="btnSubmit" type="button" value="Assign Staff" class="btn btn-success" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal fade" id="myModal2">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Upload File </h4>
+                </div>
+                @*@using (Html.BeginForm("UploadJobResult", "Job", FormMethod.Post, new { name = "Upload", id = "Upload", enctype="multipart/form-data" }))
+
+                    {*@
+                <form action="@Url.Action("UploadJobResult", "Job")" id="Upload" name="Upload" enctype="multipart/form-data">
+                    <div class="modal-body">
+
+
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal row-border">
+                            <input id="hdUploadPrj" name="hdUploadPrj" type="hidden" value="" class="form-control" />
+                            <input id="hdPrjName" name="hdPrjName" type="hidden" value="" class="form-control" />
+                            <input id="hdUploadId" name="hdUploadId" type="hidden" value="" class="form-control" />
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+
+                                <label class="col-md-4 control-label">File Upload Type:</label>
+                                <div class="col-md-8">
+
+
+                                    <select id="UploadType" name="UploadType" class=" form-control  ">
+                                        <option>Select </option>
+                                        <option value="result">Job Result  </option>
+                                        <option value="certificate">Job Certificate </option>
+
+
+                                    </select>
+
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">File Upload:</label>
+                                <div class="col-md-8">
+                                    <input type="file" id="FileUpload" name="FileUpload">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <input id="btnUpload" type="button" value="Upload File" class="btn btn-success" />
+                    </div>
+                </form>
+
+                @*}*@
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section script2{
+    <script>
+ $(document).ready( function() {
+                initTable();
+                tableActions();
+                } );
+
+        var ErrorMsg='@ViewBag.ErrorMsg';
+
+        jQuery("#Assign").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#Assign", "Do you want to assign this user to the project?");  //
+            jQuery("#myModal1").modal('hide');
+        });
+
+        jQuery("#Upload").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnUpload").click(function () {
+
+
+            SubmitFormUpload("#Upload", "Do you want to upload file ?");  //
+            jQuery("#myModal2").modal('hide');
+        });
+
+
+        autoCompleteText("#AssignedTo", '/Custody/AutoCompleteStaff/', "#hdAssignedTo");
+
+
+        function autoCompleteText(ele, urlToAction, eleToSaveVal) {
+
+            $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+
+                select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+
+        }
+
+
+
+
+        function AssignStaff(e) {
+            var prj = ""; var Id = "";
+            prj = jQuery(e).attr("rel");
+            Id = jQuery(e).attr("id");
+
+
+            jQuery("#hdJobId").val(Id);
+            var s = jQuery("#hdJobId").val();
+
+            jQuery("#hdPrj").val(prj);
+            jQuery("#myModal1").modal();
+
+
+        }
+
+
+
+
+        function UploadJob(e, f) {
+            var prj = ""; var Id = "";
+            prj = jQuery(e).attr("rel");
+            Id = jQuery(e).attr("id");
+
+            jQuery(".modal-title").html("Upload File for Project- " + f);
+            jQuery("#hdUploadId").val(Id);
+            jQuery("#hdUploadPrj").val(prj);
+            jQuery("#hdPrjName").val(f);
+            jQuery("#myModal2").modal();
+
+        }
+
+
+        var file_onchange = function () {
+            var input = this; // avoid using 'this' directly
+
+            if (input.files && input.files[0]) {
+                var type = input.files[0].type; // image/jpg, image/png, image/jpeg...
+
+                regex = new RegExp("(.*?)\.(docx|doc|pdf|xlsx|ppt|xls)$");
+
+                if (!(regex.test(type))) {
+                    $(this).val('');
+                    alert('Please select correct file format');
+
+
+                }
+            }
+        };
+
+        $('#FileUpload').on('change', file_onchange);
+
+
+
+
+         function initTable () {
+                return $('#tblJob').dataTable( {
+                    "sDom": "<'row-fluid'<'span6'l><'span6'f>r>t<'row-fluid'<'span6'i><'span6'p>>",
+                     "dom": 'ftipr',
+                             "destroy": true,
+                             "retrieve": true,
+                             "bLengthChange": false,
+                              "scrollX": true,
+                             "info": false,
+                             "pageLength": 50,
+                            "sWrapper": "dataTables_wrapper form-inline",
+	                        "sPaginationType": "bootstrap",
+	                        "oLanguage": {
+		                                "sLengthMenu": "_MENU_ records per page"
+                            }
+                                } );
+        }
+
+            function tableActions () {
+                      var oTable = initTable();
+
+                $('#tblJob tbody td img').click(function () {
+                var nTr = this.parentNode.parentNode;
+                if (this.src.match('details_close')) {
+                    /* This row is already open - close it */
+                    this.src = "@Url.Content("~/assets/img/details_open.png")";
+                    oTable.fnClose(nTr);
+                }
+                else {
+                    /* Open this row */
+                    this.src = "@Url.Content("~/assets/img/details_close.png")";
+                    var Refid = $(this).attr("rel");
+                     // alert(Refid);
+                    $.get("/Job/ViewJobResult/?prj=" + Refid, function (Samples) {
+                        //  alert(Samples);
+                        oTable.fnOpen(nTr, Samples, 'details');
+                    });
+                    }
+                });
+
+        }
+
+       if (ErrorMsg !== null) {
+
+            generateNoty("alert", ErrorMsg);
+        }
+
+
+
+        
+
+
+    </script>
+
+}

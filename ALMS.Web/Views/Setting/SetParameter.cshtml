@@ -1,0 +1,199 @@
+﻿@{
+
+
+
+
+    ViewBag.Title = "Fluid Lab Management System| Parameter Setup";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section script{
+    <link rel="stylesheet" href="@Url.Content("~/css/data-table/bootstrap-table.css")">
+    <link rel="stylesheet" href="@Url.Content("~/css/data-table/bootstrap-editable.css")">
+
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+
+            <div class="widget-content">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tabbable tabbable-custom">
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a href="#tab_1_1" data-toggle="tab">Add Parameter Code</a></li>
+                                <li><a href="#tab_1_2" data-toggle="tab">Review Parameter</a></li>
+
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="tab_1_1">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <p class="alert alert-info">Create A New Role   </p>
+                                        </div>
+                                    </div>
+                                    @using (Html.BeginForm("SetParameter", "Setting", FormMethod.Post@*, new { name = "tblRole", id = "tblRole" }*@))
+                                    {
+                                @Html.AntiForgeryToken()
+                                <div class="form-horizontal row-border">
+
+                                  
+                                    <div class="form-group">
+                                        <label for="ParamName" class="control-label col-md-2">Parameter List</label>
+
+                                        <div class="col-md-4">
+                                            <select id="ddlParamName" name="ddlParamName" class=" form-control " rel="sample">
+                                                <option>Select </option>
+
+                                            </select>
+                                          
+
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ParamName" class="control-label col-md-2">Parameter Name</label>
+
+                                        <div class="col-md-4">
+
+                                            @Html.TextBox("ParamName", null, new { @class = "form-control required" })
+
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="RoleName" class="control-label col-md-2">Parameter Code</label>
+
+                                        <div class="col-md-4">
+
+                                            @Html.TextBox("ParamConstant", null, new { @class = "form-control required" })
+
+
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <div class="col-md-offset-2 col-md-10">
+                                            <input id="btnSubmit" type="button" value="+ Add Parameter" class="btn btn-success" />
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+
+
+
+
+                                </div>
+                            }
+
+                                </div>
+
+                                    <div class="tab-pane" id="tab_1_2">
+
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <div class="sparkline13-list">
+                                                    <div class="sparkline13-hd">
+                                                        <div class="main-sparkline13-hd">
+
+                                                            <div class="add-product">
+                                                                <a href="add-department.html">Add Departments</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="sparkline13-graph">
+                                                        <div class="datatable-dashv1-list custom-datatable-overright">
+                                                            <div id="toolbar">
+                                                                <select class="form-control dt-tb">
+                                                                    <option value="">Export Basic</option>
+                                                                    <option value="all">Export All</option>
+                                                                    <option value="selected">Export Selected</option>
+                                                                </select>
+                                                            </div>
+                                                            <table id="table" data-toggle="table" data-pagination="true" data-search="true" data-show-columns="true" data-show-pagination-switch="true" data-show-refresh="true" data-key-events="true" data-show-toggle="true" data-resizable="true" data-cookie="true"
+                                                                   data-cookie-id-table="saveId" data-show-export="true" data-click-to-select="true" data-toolbar="#toolbar">
+                                                                <thead  class="bg-blue-tdhead">
+                                                                    <tr>
+                                                                        <th data-field="state" data-checkbox="true"></th>
+                                                                        <th data-field="Role">Role</th>
+
+                                                                        <th data-field="action">Action</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach (var param in ViewBag.Param)
+                                                                    {
+                                                                        <tr>
+                                                                            <td></td>
+                                                                            <td>@param.ParamName</td>
+
+                                                                            <td class="datatable-ct">
+                                                                                <button data-toggle="tooltip" title="Edit" class="pd-setting-ed"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+                                                                                <i class="fa fa-check"></i>
+                                                                                <a href="/Roles/Delete?RoleName=@param.CoCParamId">Delete</a> |
+
+                                                                                <i class="fa fa-check"></i> <a asp-action="EditRoles" asp-route-id="@param.CoCParamId">Edit Role</a>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    }
+
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+    @section script2{
+
+        <script>
+
+            jQuery("#btnSubmit").click(function () {
+
+
+                SubmitForm("form", "Do you want to save the information?");  //
+                GetParameterDropdown();
+            });
+             GetParameterDropdown();
+
+            function GetParameterDropdown() {
+
+             jQuery.getJSON("/Custody/GetSParameterByIdList", {  }, function (data) {
+                        jQuery("select[name*='ddlParamName']").empty(); 
+                        jQuery.each(data, function (index, row) {
+                            jQuery("select[name*='ddlParamName']").append("<option value='" + row.val + "'>" + row.label + "</option>")
+                        });
+
+                    });
+
+
+
+
+        }
+        </script>
+
+
+
+
+
+    }

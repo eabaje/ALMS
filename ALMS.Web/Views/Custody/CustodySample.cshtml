@@ -1,0 +1,185 @@
+﻿@model ALMS.Web.DTO.CustodyDTO
+@{
+    ViewBag.Title = "";
+    Layout = "";
+}
+<div class="well borBox form-horizontal">
+
+    <div class="form-horizontal border row-border">
+
+        @Html.HiddenFor(model => model.CoCId)
+        @*<hr />*@
+        @Html.Hidden("ClientName")
+        @Html.Hidden("SampleRecievedBy")
+        @Html.Hidden("hdCount")
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div style="width:100%;overflow:scroll">
+            <table id="sample" class="table table-striped table-bordered table-hover">
+                <thead  class="bg-blue-tdhead">
+                    <tr style="background-color:#eeeeee;color:#000">
+                        <th style="width: 155px; text-align: right">
+                            <strong>Lab Sample ID:</strong>
+                        </th>
+
+                        <th>
+                            Client Sample ID
+                        </th>
+                        <th>
+                            Depth
+                        </th>
+                        <th>
+                            Date Sampled
+                        </th>
+                        <th>
+                            Type of Sample
+                        </th>
+                        <th>
+                            Parameter Code
+                        </th>
+
+                        <th>
+                            Sample Cond.
+                        </th>
+                        <th>
+                            Lab Preservation Method
+                        </th>
+                        <th>
+                            comment
+                        </th>
+                        <th>
+
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var i = 1;
+
+
+                    }
+                    @foreach (var param in Model.cocSample)
+                    {
+
+
+
+                        <tr>
+                            <td><input id="LabSample@{@i}" class=" form-control col-lg-2" name="LabSample@{@i}" type="text" value="@param.LabSampleID" readonly /><input id="CoCSampleId@{@i}" class=" form-control col-lg-2" name="CoCSampleId@{@i}" type="hidden" value="@param.CoCSampleId" /> </td>
+
+                            <td><input id="ClientSample@{@i}" class=" form-control col-lg-2" name="ClientSample@{@i}" type="text" value="@param.ClientSampleID" readonly /></td>
+                            <td><input id="SampleDepth@{@i}" class=" form-control col-lg-2" name="SampleDepth@{@i}" type="text" value="@param.SampleDepth" readonly /></td>
+                            <td><input id="SampleDate@{@i}" class=" form-control col-lg-2 datepicker" name="SampleDate@{@i}" type="text" value="@param.SampleDate" readonly /> </td>
+                            <td>
+                                <select id="SampleType@{@i}" name="SampleType@{@i}" class=" form-control col-lg-2 " rel="sample" readonly>
+                                    <option>Select </option>
+
+                                    @foreach (var item in ViewBag.SampleTypeList)
+                                    {
+
+
+
+
+                                    <option value="@item.Key" selected="@(item.Key == int.Parse(param.SampleType))">
+                                        @item.Value
+                                    </option>
+                                    }
+
+
+                                    }
+                                </select>
+                            </td>
+                            <td>
+
+                                <!select id="Param@{@i}" name="Param@{@i}" multiple readonly>
+                                    <option value="0">Please select</option>
+                                    @foreach (var item in ViewBag.ParamList)
+                                    {
+                                    
+                                     var selectedConstants = @Model.cocParameter
+                                    .Where(p => p.RefID == param.LabSampleID)
+                                    .Select(p => p.ParamConstant)
+                                    .ToList();
+                           
+
+
+                                      
+
+
+                                        <!option value="@item.ParamConstant" @(selectedConstants.Contains(item.ParamConstant) ? "selected" : "")>
+                                            @item.ParamName
+                                        </!option>
+                                    }
+
+                                    }
+                                </!select>
+
+                            
+
+
+                            </td>
+
+                            <td><input id="SampleCondition@{@i}" class=" form-control col-lg-2" name="SampleCondition@{@i}" type="text" value="@param.SampleCondition" readonly /></td>
+                            <td>
+
+                                <select id="PreservationMethod@{@i}" name="PreservationMethod@{@i}" class=" form-control col-lg-2 " rel="PreservationMethod" readonly>
+                                    <option>Select </option>
+
+                                    @foreach (var itemP in ViewBag.PreservationMethodList)
+                                    {
+
+
+
+
+                                        <!option @if (itemP.Key == Int32.Parse(@param.PreservationMethod)) { var stP = " selected = selected"; @stP ; }
+                                                value="@itemP.Key">
+                                            @itemP.Value
+                                        </!option>
+                                    }
+
+
+                                    }
+                                </select>
+
+
+
+
+                            </td>
+
+
+
+
+
+
+
+
+
+                            <td><textarea id="CommentX@{@i}" class=" form-control col-lg-2" name="CommentX@{@i}" readonly>@param.Comment</textarea></td>
+
+                            <td></td>
+                        </tr>
+
+                        i += 1;
+
+
+
+
+
+
+                    }
+
+                </tbody>
+            </table>
+
+
+
+        </div>
+
+
+        <p></p>
+
+
+    </div>
+
+
+</div>
+

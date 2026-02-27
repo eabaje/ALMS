@@ -1,0 +1,150 @@
+﻿@model IEnumerable<ALMS.Web.DTO.MaintenanceDTO>
+
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h4>Maintenance List</h4>
+                <ul>
+                    <li>Edit and delete Maintenance Routine</li>
+
+
+
+                </ul>
+            </div>
+            <div class="add-product">
+                <a href="/Maintenance/AddMaintenance/"><i class="icon-plus"></i> Add New Maintenance</a>
+            </div>
+        </div>
+
+    </div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+            <div class="widget-header">
+                <h4><i class="icon-reorder"></i> </h4>
+                <div class="toolbar no-padding">
+                    <div class="btn-group"> <span class="btn btn-xs widget-collapse"><i class="icon-angle-down"></i></span> </div>
+                </div>
+            </div>
+            <div class="widget-content no-padding">
+                <table class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="150%">
+                    <thead  class="bg-blue-tdhead">
+                        
+
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.AssetName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MaintenanceDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MaintenanceNextDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Technician)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Supervisor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ConditionBefore)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ConditionAfter)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.WorkDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Comment)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ActionPoint)
+        </th>
+       
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedBy)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedOn)
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AssetName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaintenanceDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaintenanceNextDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Technician)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Supervisor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ConditionBefore)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ConditionAfter)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.WorkDescription)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Comment)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ActionPoint)
+                </td>
+              
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                </td>
+                <td>
+                    <ul class="table-controls">
+
+                        <li><a href="/Maintenance/EditMaintenance/?id=@item.MaintenanceId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.MaintenanceId" rel="Maintenances" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                    </ul>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,199 @@
+﻿@model ALMS.Web.DTO.SupplierDTO
+@*@model ALMS.Core.Models.Purchase*@
+@{
+    ViewBag.Title = "Add Requisistion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info"> <h4>Add Requisition Advisory </h4></div> 
+    </div>
+</div>
+<div class="row">
+    @using (Html.BeginForm("AddRequisition", "Supplier", FormMethod.Post, new { name = "Purchase", id = "Purchase" }))
+    {
+        @Html.AntiForgeryToken()
+
+        @*<div class="well borBox form-horizontal">*@
+
+        <div class="form-horizontal border row-border">
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(model => model.AssetGroupId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.DropDownListFor(m => m.AssetGroupId, ViewBag.AssetGroupList as IEnumerable<SelectListItem>, "Select one", htmlAttributes: new { @class = "form-control" })
+
+
+                    @Html.ValidationMessageFor(model => model.AssetGroupId, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.Catalogue, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+
+                    <select class="form-control" id="Catalogue" name="Catalogue">
+                        <option>Select </option>
+
+                    </select>
+
+                    @Html.ValidationMessageFor(model => model.Catalogue, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.AssetId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <select class="form-control" id="AssetId" name="AssetId">
+                        <option>Select </option>
+
+                    </select>
+
+                    @Html.ValidationMessageFor(model => model.AssetId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+
+
+                @Html.LabelFor(model => model.PurchaseDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        @Html.EditorFor(model => model.PurchaseDate, new { htmlAttributes = new { @class = "form-control datepicker" } })
+                        @Html.ValidationMessageFor(model => model.PurchaseDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.SupplierId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    @Html.DropDownListFor(m => m.SupplierId, ViewBag.SupplierList as IEnumerable<SelectListItem>, "Select one", htmlAttributes: new { @class = "form-control" })
+
+
+                    @Html.ValidationMessageFor(model => model.SupplierId, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    <textarea class="form-control  " id="Description" name="Description" rows="5">  </textarea>
+
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Qty, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.EditorFor(model => model.Qty, new { htmlAttributes = new { @class = "form-control required digits" } })
+                    @Html.ValidationMessageFor(model => model.Qty, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.Price, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control required", @Value = "0.00" } })
+                    @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                </div>
+
+
+                @Html.LabelFor(model => model.LineTotal, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.EditorFor(model => model.LineTotal, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.LineTotal, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-6">
+                    @*<input id="btnSubmit" type="button" value="Add Requisition" class="btn btn-success" />*@
+                    <button id="btnSubmit" type="button" class="btn btn-success"><i class="icon-save"></i>&nbsp;  Save Requisition</button>
+                </div>
+
+
+            </div>
+        </div>
+    }
+</div>
+@section script2{
+
+    <script>
+
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("form", "Do you want to save the information?");  //
+
+        });
+
+        DropdownByQuery("SupplierId", "/Supplier/GetSupplierdropdown", "SupplierName", "SupplierId", "");
+
+        jQuery("#AssetGroupId").bind('change', function () {
+
+            DropdownByQuery("Catalogue", "/Asset/GetAssetSubGroup", "SubCategory", "AssetSubGroupId", jQuery(this).val());
+
+        });
+
+
+        jQuery("#Catalogue").bind('change', function () {
+
+            DropdownByQuery("AssetId", "/Asset/GetAssetdropdown", "AssetName", "AssetId", jQuery(this).val());
+
+        });
+
+        jQuery("#Price").bind('blur', function () {
+
+            var price = jQuery("#Price").val();
+            var qty = jQuery("#Qty").val();
+            jQuery("#LineTotal").val(price * qty);
+
+
+        });
+
+
+
+        function DropdownByQuery(ele, url, txt, val, criteria) {
+
+            jQuery("#" + ele).empty();
+            jQuery("#" + ele).append("<option value='0'>--Select --</option>");
+
+            jQuery.getJSON(url, { criteria: criteria }, function (data) {
+
+                // Populate table from Json data returned from server.
+                jQuery("#" + ele).empty();
+                jQuery("#" + ele).append("<option value='0'>--Select --</option>");
+
+                jQuery.each(data, function (index, opt) {
+
+                    jQuery("#" + ele).append("<option value='" + opt[val] + "'>" + opt[txt] + "</option>");
+
+
+
+
+                });
+
+            }).fail(function (jqXHR, textStatus, errorThrown) {
+                // Ajax fail callback function.
+                alert(errorThrown);
+            });
+
+        }
+
+    </script>
+
+
+
+
+
+}

@@ -1,0 +1,12 @@
+E:\repo\DotNet\ALMS\ALMS.Core\bin\Debug\net8.0\ALMS.Core.deps.json
+E:\repo\DotNet\ALMS\ALMS.Core\bin\Debug\net8.0\ALMS.Core.dll
+E:\repo\DotNet\ALMS\ALMS.Core\bin\Debug\net8.0\ALMS.Core.pdb
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.csproj.AssemblyReference.cache
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.AssemblyInfoInputs.cache
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.AssemblyInfo.cs
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.csproj.CoreCompileInputs.cache
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.dll
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\refint\ALMS.Core.dll
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ALMS.Core.pdb
+E:\repo\DotNet\ALMS\ALMS.Core\obj\Debug\net8.0\ref\ALMS.Core.dll

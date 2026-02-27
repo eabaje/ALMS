@@ -1,0 +1,263 @@
+﻿@model ALMS.Core.Models.Approval
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "Edit Job Approval";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/css/plugins/jquery-ui.css")">
+
+
+
+}
+
+@using (Html.BeginForm("EditJobApproval", "Job", FormMethod.Post, new { name = "Approval", id = "Approval" }))
+
+{
+    @Html.AntiForgeryToken()
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info"><h4>Edit Job Tracking/Approval/Status  Ref- @Model.ProjectId </h4></div>
+        </div>
+    </div>
+
+    <div class="form-horizontal border row-border">
+
+        @Html.HiddenFor(model => model.ApprovalId)
+        @Html.HiddenFor(model => model.AssignedTo)
+        @Html.HiddenFor(model => model.ApprovedBy)
+        @Html.HiddenFor(model => model.CreatedBy)
+        @Html.HiddenFor(model => model.CreatedOn)
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProjectId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.ProjectId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+            </div>
+
+            @Html.LabelFor(model => model.JobStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @{
+
+                    IList<SelectListItem> listJobStatus = Enum.GetValues(typeof(JobStatus)).Cast<JobStatus>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                    SelectList dataJobStatus = new SelectList(listJobStatus, "Value", "Text");
+
+                    //multiple="multiple" class="multiple"
+                }
+
+                @Html.DropDownListFor(m => m.JobStatus, dataJobStatus as IEnumerable<SelectListItem>, "Select Status", htmlAttributes: new { @class = "form-control select2-select-00 col-md-2 full-width-fix" })
+
+                @Html.ValidationMessageFor(model => model.JobStatus, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ApprovalStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+
+                @{
+
+                    IList<SelectListItem> ListApprovalStatus = Enum.GetValues(typeof(ApproveStatus)).Cast<ApproveStatus>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                    SelectList dataApproveStatus = new SelectList(ListApprovalStatus, "Value", "Text");
+
+                    //multiple="multiple" class="multiple"
+                }
+
+                @Html.DropDownListFor(m => m.ApprovalStatus, dataApproveStatus as IEnumerable<SelectListItem>, "Select Status", htmlAttributes: new { @class = "form-control select2-select-00 col-md-2 full-width-fix" })
+
+
+                @Html.ValidationMessageFor(model => model.ApprovalStatus, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.ApprovalDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <div class="input-group date">
+                    <div class="input-group-addon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    @Html.EditorFor(model => model.ApprovalDate, new { htmlAttributes = new { @class = "form-control datepicker" } })
+                    @Html.ValidationMessageFor(model => model.ApprovalDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ApprovedBy, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+
+                <input id="hdApprovedBy" name="hdApprovedBy" type="text" value="@ViewBag.getEmpName(@Model.ApprovedBy)" class="form-control" />
+                @Html.ValidationMessageFor(model => model.ApprovedBy, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.AssignedTo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                <input id="hdAssignedTo" name="hdAssignedTo" type="text" value="@ViewBag.getEmpName(@Model.AssignedTo)" class="form-control" />
+                @Html.ValidationMessageFor(model => model.AssignedTo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Analysis, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Analysis, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Analysis, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.AnalysisMethod, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.AnalysisMethod, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.AnalysisMethod, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PercentageComplete, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.PercentageComplete, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.PercentageComplete, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.DaysLeft, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.DaysLeft, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.DaysLeft, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Comment, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <textarea class="form-control  " id="Comment" name="Comment" rows="5">@Model.Comment  </textarea>
+                @Html.ValidationMessageFor(model => model.Comment, "", new { @class = "text-danger" })
+            </div>
+
+        </div>
+
+
+
+
+
+
+        <div class="form-actions">
+            <div class="col-sm-offset-6 col-sm-10">
+                <input id="btnSubmit" type="button" value="+ Edit Job Approval Entry" class="btn btn-default btn-success" />
+
+            </div>
+        </div>
+
+
+
+    </div>
+}
+
+@section script2{
+
+    <script>
+
+        jQuery("#Approval").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#Approval", "Do you want to save the information?", false, false);  //
+
+        });
+
+
+
+
+
+        autoCompleteText("#hdApprovedBy", '/Custody/AutoCompleteStaff/', "#ApprovedBy" );
+
+        autoCompleteText("#hdAssignedTo", '/Custody/AutoCompleteStaff/', "#AssignedTo" );
+
+
+        function autoCompleteText(ele, urlToAction, eleToSaveVal) {
+
+            $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+
+                select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+
+        }
+
+
+
+
+        $('#JobStatus').change(function () {
+            var percentage = $(this).val();
+            switch (percentage) {
+                case '0':
+                    jQuery('#PercentageComplete').val('0');
+                    break;
+                case '1':
+                    jQuery('#PercentageComplete').val('39');
+                    break;
+                case '2':
+                    jQuery('#PercentageComplete').val('59');
+                    break;
+                case '3':
+                    jQuery('#PercentageComplete').val('72');
+                    break;
+                case '4':
+                    jQuery('#PercentageComplete').val('82');
+                    break;
+                case '5':
+                    jQuery('#PercentageComplete').val('100');
+                    break;
+
+            }
+        });
+
+
+
+    </script>
+
+
+}
+
+

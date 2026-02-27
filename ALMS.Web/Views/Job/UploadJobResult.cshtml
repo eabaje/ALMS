@@ -1,0 +1,87 @@
+﻿@model IEnumerable<ALMS.Web.DTO.CustodyDTO>
+
+@{
+    ViewBag.Title = "Upload job Result ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if (Model != null)
+{
+
+
+    if (User.IsInRole("Guest"))
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Jobs  for user-  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                Projects Lists
+            </a>
+
+
+            @foreach (var item in Model)
+            {
+                @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+
+
+
+                <a href="/Job/ViewJobSampleResult/?prj=@item.RefID" title="Click to view Job Result" class="list-group-item">
+                    <i class="fa fa-check-square" aria-hidden="true"></i>
+                    @item.ProjectTitle -Ref:@item.RefID
+                </a>
+
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Jobs  for user-  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                Projects Lists
+            </a>
+            @foreach (var item in Model)
+            {
+                @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+                <a href="/Job/AddJobApproval/?prj=@item.RefID" title="Click to view Job Result" class="list-group-item">
+                    <i class="fa fa-check-square" aria-hidden="true"></i>
+                    @item.ProjectTitle -Ref:@item.RefID
+                </a>
+
+            }
+        </div>
+    }
+
+
+
+
+
+}
+else
+{
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> No Record Listing  </p>
+        </div>
+    </div>
+
+
+
+
+}

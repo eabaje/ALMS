@@ -1,0 +1,62 @@
+﻿<li><a href="/Home/Index" title="Dashboard"> <i class="icon-home"></i>Dashboard  </a></li>
+
+<li>
+    <a href="javascript:void(0);" title="Manage Lab Assets Group"> <i class="icon-check"></i> Manage Assets Group </a>
+    <ul class="sub-menu">
+        <li><a href="/Category/AddCategory"><i class="icon-angle-right"></i> Add Lab Assets Group</a></li>
+        <li><a href="/Category/ViewCategory"><i class="icon-angle-right"></i> View Lab Assets Group</a></li>
+        <li><a href="/Category/AddSubCategory"><i class="icon-angle-right"></i> Add Lab Assets Sub Group</a></li>
+        <li><a href="/Category/ViewSubCategory"><i class="icon-angle-right"></i> View Lab Assets Sub Group</a></li>
+    </ul>
+</li>
+
+<li>
+    <a href="javascript:void(0);" title="Manage Lab Assets"> <i class="icon-check"></i> Manage Lab Assets </a>
+    <ul class="sub-menu">
+        <li><a href="/Asset/AddAsset"><i class="icon-angle-right"></i> Add Lab Assets</a></li>
+        <li><a href="/Asset/ViewAsset"><i class="icon-angle-right"></i> View Lab Assets</a></li>
+        <li><a href="/Incident/AddIncident"><i class="icon-angle-right"></i> Incident Entry</a></li>
+        <li><a href="/Incident/ViewIncident"><i class="icon-angle-right"></i> View Lab Asset Incident</a></li>
+    </ul>
+</li>
+
+<li>
+    <a href="javascript:void(0);" title="Manage chain of Custody"> <i class="icon-check"></i> Manage Custody Form </a>
+    <ul class="sub-menu">
+        <li><a href="/Custody/AddCustody"><i class="icon-angle-right"></i>Create Custody form</a></li>
+        <li><a href="/Custody/ViewCustody"><i class="icon-angle-right"></i> View Custody Form</a></li>
+
+    </ul>
+</li>
+
+<li>
+    <a href="javascript:void(0);" title="Manage Job "> <i class="icon-check"></i> Manage Assigned Job   </a>
+    <ul class="sub-menu">
+        <li><a href="/Job/ListJob"><i class="icon-angle-right"></i>List Jobs </a></li>
+        <li><a href="/Job/ViewJobReviewSum"><i class="icon-angle-right"></i>My Pending Jobs </a></li>
+
+    </ul>
+</li>
+
+
+
+<li>
+    <a href="javascript:void(0);" title="Manage Supplier"> <i class="icon-check"></i> Manage Supplier   </a>
+    <ul class="sub-menu">
+        <li><a href="/Supplier/AddSupplier"><i class="icon-angle-right"></i>Create Supplier Profile</a></li>
+        <li><a href="/Supplier/ViewSupplier"><i class="icon-angle-right"></i> View Supplier Profile</a></li>
+        <li><a href="/Supplier/AddRequisition"><i class="icon-angle-right"></i> Make Requisition</a></li>
+        <li><a href="/Supplier/ViewRequisition"><i class="icon-angle-right"></i> View Requisition</a></li>
+    </ul>
+</li>
+ @if ( User.IsInRole("Report") )
+   {
+<li>
+    <a href="javascript:void(0);" title="Manage Lab Assets Group"> <i class="icon-check"></i> Report   </a>
+    <ul class="sub-menu">
+        <li><a href="/Report/Index"><i class="icon-angle-right"></i>Create dynamic Form</a></li>
+
+    </ul>
+</li>
+}
+

@@ -1,0 +1,16 @@
+﻿@@model EmailDTO
+<!DOCTYPE html>
+<html>
+<body>
+    <p>Dear @Model.RecipientName,</p>
+    <p>
+        The project <strong>@Model.ProjectTitle</strong> (Ref: <strong>@Model.ProjectRef</strong>)
+        has been completed.
+    </p>
+    <p>
+        <a href="@Model.CallbackUrl" title="Review Project">Click here</a>
+        to view and review the project information.
+    </p>
+    <p>Regards,<br />@Model.SenderName</p>
+</body>
+</html>

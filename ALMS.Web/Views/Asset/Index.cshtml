@@ -1,0 +1,181 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Index";
+}
+
+<div style="width:auto;min-height:770px">
+    <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active"><a href="#home" aria-controls="home" role="tab" data-toggle="tab">Search Records</a></li>
+        <li role="presentation"><a href="#three" aria-controls="three" role="tab" data-toggle="tab">Create Report</a></li>
+
+    </ul>
+    <div class="tab-content">
+
+
+        <div role="tabpanel" class="tab-pane active" id="home">
+            <div class="row-fluid" style="height:600px;">
+                <div class="span12">
+
+                    <br />
+                    <div style="display:block;float:left;margin-bottom:10px;">
+                        <select id="ddlAction" style="font-size:8px;width:70px;height:20px">
+                            <option value="">--Action--</option>
+                            <option value="add">Add New</option>
+                            <option value="edit">Edit</option>
+                            <option value="delete">Delete</option>
+                        </select>
+                    </div>
+                    <div style="margin-left:20px;margin-bottom:10px;width:auto">
+                        <div style="display:block;float:right">
+                            <i id="lnkShowDIV" style="cursor:default" class="icon-search"></i>&nbsp;|&nbsp;&nbsp;|&nbsp;<img id="exportexcel" style="width:15px; height:15px;cursor:auto" src="@Url.Content("~/icons/icon_excel.gif")" title="Export to Excel" />&nbsp;|&nbsp;<img id="printtbl" style="width:15px; height:15px" src="@Url.Content("~/icons/print.png")" title="Print" />
+                        </div>
+
+                    </div>
+                    <br />
+
+                    <div class="collapse1" id="addProjectCollapse1" style="height:auto;">
+                        <div id="searchBox" class="well borBox form-horizontal" style="display:none">
+                            <div class="control-group">
+                                <label for="addProjectName" class="pull-left label label-info span2"> Start Date</label>
+                                <div class="control pull-left">
+                                    &nbsp;   <input type="text" placeholder="click to show datepicker" class="datepicker " id="txtStartDate" />
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label for="addProjectName" class="pull-left label label-info span2">End Date</label>
+                                <div class="control pull-left">
+                                    &nbsp;   	<input type="text" placeholder="click to show datepicker" class="datepicker" id="txtEndDate" />
+                                </div>
+                            </div>
+
+
+
+
+                            <p class="submit">
+                                <button id="btnSearch" class="btn btn-sharp btn-success" type="button">Submit</button><input type="hidden" name="submit" value="true" /><input type="hidden" name="token" value="" />
+                            </p>
+                        </div>
+
+                        <div class="well borBox form-horizontal" style="overflow:auto;width:100%">
+
+                            <table id='tbl' class='table table-striped table-bordered table-hover table-checkable table-responsive ' cellspacing='0' cellpadding='0' border='0'>
+
+                                <tbody></tbody>
+                            </table>
+
+                            <div class="pagination pull-right">
+                                <ul id="pager"></ul>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div role="tabpanel" class="tab-pane" id="three">
+            <div class="row-fluid">
+                <div class="span12">
+                    <div style="margin-left:20px;margin-bottom:10px;width:auto">
+                        <div style="display:block;float:right">
+                            <i id="lnkShowReport" style="cursor:default" class="icon-search"></i>&nbsp;|&nbsp;&nbsp;|&nbsp;<img id="exportExcelReport" style="width:15px; height:15px;cursor:auto" src="@Url.Content("~/icons/icon_excel.gif")" title="Export to Excel" />&nbsp;|&nbsp;<img id="printtblReport" style="width:15px; height:15px" src="@Url.Content("~/icons/print.png")" title="Print" />
+                        </div>
+
+                    </div>
+                    <br>
+                    <div class="collapse4" id="addProjectCollapse2" style="">
+                        <div id="divReport">
+                            <div class="well borBox form-horizontal">
+
+
+                                <hr />
+                                <div class="control-group">
+                                    <label for="addProjectName" class="pull-left label label-info span2">Start Date</label>
+                                    <div class="control pull-left">
+                                        <input type="text" placeholder="click to show datepicker" class="datepicker  " id="txtStartDate" />
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="addProjectName" class="pull-left label label-info span2">End Date</label>
+                                    <div class="control pull-left">
+                                        <input type="text" placeholder="click to show datepicker" class="datepicker jq_watermark " id="txtEndDate" />
+                                    </div>
+                                </div>
+                                <div class="control-group">
+                                    <label for="addProjectName" class="pull-left label label-info span2">Filter By</label>
+                                    <div class="control pull-left">
+                                        <select id="ddlFilter"></select><select id="ddlFilterOperand">
+                                            <option value="">--Select--</option>
+                                            <option value="=">Equals</option>
+                                            <option value=">">Greater than</option>
+                                            <option value="<">Less than</option>
+                                            <option value="">Others</option>
+                                        </select><input type="text" style="width: 100px" placeholder="Filter Value" class=" jq_watermark " id="txtFilter" />
+                                    </div>
+                                </div>
+                                <div class="control-group">
+                                    <label for="addProjectName" class="pull-left label label-info span2">Order By</label>
+                                    <div class="control pull-left">
+                                        <select id="ddlOrderBy" style="height: 28px"></select>
+                                        <select id="ddlOrderType" style="height: 28px">
+                                            <option value="">--Select--</option>
+                                            <option value="ASC">Ascending</option>
+                                            <option value="DESC">Descending</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="control-group">
+                                    <label for="addProjectName" class="pull-left label label-info span2">Report Type</label>
+                                    <div class="control pull-left">
+                                        &nbsp;Summary&nbsp;<input type="radio" name="RdlSummary" value="0" id="RdlSummary_0">&nbsp; Detailed&nbsp;<input type="radio" name="RdlSummary" value="1" id="RdlSummary_1">
+                                    </div>
+                                </div>
+
+
+                                <div class="control-group">
+                                    <div class="control">
+                                        <input type="hidden" id="hdSQL" value="" /><input type="hidden" id="hdCount" />
+                                        <button id="btnReport" class="btn btn-sharp btn-success" type="button">+ Generate Report</button> <span id="loader" style="display: none"><img src="img/ajax-loader.gif" /></span>
+
+                                    </div>
+                                </div>
+
+                                <textarea id="txtSQL" rows="8" cols="5" style="float:right;position:relative;top:-250px;right:50px;width:300px;height:250px;background-color:#fefefd;border:dotted 1px #cecece"></textarea>
+
+                            </div>
+                        </div>
+                        <div id="divReportResult" style="overflow:auto">
+                            <div class="well borBox form-horizontal">
+
+                                <table id='tblReport' class='table table-striped table-bordered' cellspacing='0' cellpadding='0' border='0'>
+
+                                    <tbody></tbody>
+                                </table>
+
+                                <div class="pagination pull-right">
+                                    <ul id="pager"></ul>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+

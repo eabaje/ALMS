@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ALMS.Web.DTO.UserDTO>
+@using ALMS.Core
+@{
+    ViewBag.Title = "FLIMS|Customer List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>SetCustomer</h2>
+
+<table id="tblUser" class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="100%">
+    <thead  class="bg-blue-tdhead">
+        <tr>
+            <th>UserName</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Employee</th>
+            <th>Register Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var items in Model)
+        {
+
+            <tr>
+                <td>@items.Username</td>
+                <td>
+                    @items.FullName
+                </td>
+                <td>@items.Email</td>
+                <td>@ViewBag.GetRoleDescription(@items.Role)</td>
+                <td>@items.IsEmployee</td>
+                <td>@items.RegistrationDate</td>
+                <td>
+                    <a id="@items.UserId" rel="Active" href="#" onclick="SetActive(this,'Do you want to Activate/Deactivate User?')" class="updateStatus btn label-success btn-xs" data-url="">
+                        @items.Status
+
+                    </a>
+                </td>
+                <td>
+                    <a href="/Setting/EditUser?Id=@items.UserId" class="btn btn-primary btn-xs">Edit Profile</a>
+                    <a href="javascript:void(0);" id="@items.UserId" rel="AspNetUsers" onclick="delbyUrl(this)" class="bs-tooltip delete btn btn-warning btn-xs">Delete</a>
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>

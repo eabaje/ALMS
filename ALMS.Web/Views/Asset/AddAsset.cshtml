@@ -1,0 +1,289 @@
+﻿@model ALMS.Core.Models.Asset
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+
+@{
+    ViewBag.Title = "Add Asset/Lab Inventory Data ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add Asset/Lab Inventory Data</h2>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <p class="alert alert-info"> Fill in the required information </p>
+    </div>
+</div>
+<div class="well borBox form-horizontal">
+    <form action="@Url.Action("AddAsset", "Asset")" id="Asset" name="Asset">
+
+        @*@using (Html.BeginForm())
+            {*@
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal row-border">
+
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(model => model.SerialNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.SerialNo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SerialNo, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.BatchNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.BatchNo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.BatchNo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AssetGroupId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.DropDownListFor(m => m.AssetGroupId, ViewBag.AssetGroupList as IEnumerable<SelectListItem>, "Select one", htmlAttributes: new { @class = "form-control" })
+
+
+                    @Html.ValidationMessageFor(model => model.AssetGroupId, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.AssetSubGroupId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <select class="form-control" id="AssetSubGroupId" name="AssetSubGroupId">
+                        <option>Select </option>
+
+                    </select>
+
+                    @Html.ValidationMessageFor(model => model.AssetSubGroupId, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AssetName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.AssetName, new { htmlAttributes = new { @class = "required form-control " } })
+                    @Html.ValidationMessageFor(model => model.AssetName, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.AssetDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <textarea class="form-control required " id="AssetDescription" name="AssetDescription" rows="3">  </textarea>
+
+                    @Html.ValidationMessageFor(model => model.AssetDescription, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Location, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Location, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Location, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.Manufacturer, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Manufacturer, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Manufacturer, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.UnitCost, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.EditorFor(model => model.UnitCost, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.UnitCost, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-2">
+
+                    @Html.ValidationMessageFor(model => model.UnitType, "", new { @class = "text-danger" })
+
+
+                    @{
+
+                        IList<SelectListItem> listUnitType = Enum.GetValues(typeof(UnitType)).Cast<UnitType>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                        SelectList dataUnitType = new SelectList(listUnitType, "Value", "Text");
+
+                        //multiple="multiple" class="multiple"
+                    }
+
+                    @Html.DropDownListFor(m => m.UnitType, dataUnitType as IEnumerable<SelectListItem>, "Select Unit", htmlAttributes: new { @class = "form-control select2-select-00 col-md-2 full-width-fix" })
+                </div>
+
+                @Html.LabelFor(model => model.Qty, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Qty, new { htmlAttributes = new { @class = "form-control required" } })
+                    @Html.ValidationMessageFor(model => model.Qty, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.SupplyDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                       <input type="text" class="form-control col-lg-2 datepicker" name="SupplyDate" id="SupplyDate" size="20">
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.ExpiryDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        <input type="text" class="form-control col-lg-2 datepicker" name="ExpiryDate" id="ExpiryDate" size="20">
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+
+
+                    @{
+
+                        IList<SelectListItem> list = Enum.GetValues(typeof(Status)).Cast<Status>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                        SelectList data = new SelectList(list, "Value", "Text");
+
+                        //multiple="multiple" class="multiple"
+                    }
+
+                    @Html.DropDownListFor(m => m.Status, data as IEnumerable<SelectListItem>, "Select", htmlAttributes: new { @class = "form-control select2-select-00 col-md-4 full-width-fix" })
+
+
+                </div>
+                @Html.LabelFor(model => model.Maintenance, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+
+                    @Html.ValidationMessageFor(model => model.Maintenance, "", new { @class = "text-danger" })
+
+
+                    @{
+
+                        IList<SelectListItem> listMaintenance = Enum.GetValues(typeof(Maintain)).Cast<Maintain>().Select(x => new SelectListItem { Text = x.ToString(), Value = ((int)x).ToString() }).ToList();
+
+                        SelectList dataMaintenance = new SelectList(listMaintenance, "Value", "Text");
+
+                        //multiple="multiple" class="multiple"
+                    }
+
+                    @Html.DropDownListFor(m => m.Maintenance, dataMaintenance as IEnumerable<SelectListItem>, "Select", htmlAttributes: new { @class = "form-control select2-select-00 col-md-2 full-width-fix" })
+
+                    @Html.ValidationMessageFor(model => model.Maintenance, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Department, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Department, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Department, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.Warranty, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Warranty, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Warranty, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-6">
+                    <input id="btnSubmit" type="button" value="Add Asset" class="btn btn-success" />
+
+                </div>
+            </div>
+
+
+        </div>
+        @* }*@
+
+    </form>
+
+</div>
+@section script2{
+
+    <script>
+
+
+        jQuery("#Asset").validate({
+
+            onsubmit: false
+        });
+        //  ValidateForm("form");
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#Asset", "Do you want to save the information?");  //
+
+        });
+
+
+        jQuery("#AssetGroupId").bind('change', function () {
+
+            DropdownByQuery("AssetSubGroupId", "/Asset/GetAssetSubGroup", "SubCategory", "AssetSubGroupId", jQuery(this).val());
+
+        });
+
+
+
+
+
+
+        function DropdownByQuery(ele, url, txt, val, criteria) {
+
+            jQuery("#" + ele).empty();
+            jQuery("#" + ele).append("<option value='0'>--Select --</option>");
+
+            jQuery.getJSON(url, { criteria: criteria }, function (data) {
+
+                // Populate table from Json data returned from server.
+                jQuery("#" + ele).empty();
+                jQuery("#" + ele).append("<option value='0'>--Select --</option>");
+
+                jQuery.each(data, function (index, opt) {
+
+                    jQuery("#" + ele).append("<option value='" + opt[val] + "'>" + opt[txt] + "</option>");
+
+
+
+
+                });
+
+            }).fail(function (jqXHR, textStatus, errorThrown) {
+                // Ajax fail callback function.
+                alert(errorThrown  + " Contact your administrator");
+                 windows.location.reload();
+
+            });
+
+        }
+
+    </script>
+
+
+
+
+
+}
+

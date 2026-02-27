@@ -1,0 +1,374 @@
+﻿@*@model QHSE.Data.Context.ApplicationUser*@
+@model ALMS.Web.DTO.ProfileViewModel
+@using ALMS.Infrastructure.Helper
+@using ALMS.Core
+@{
+    /**/
+
+    ViewBag.Title = "Fluid Management System|Edit User";
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+
+
+
+@if (Model != null)
+{
+
+
+
+
+
+
+   
+    <div class="row">
+        <div class="col-md-12">
+           
+       
+            <div class="alert alert-info">
+
+                <h4>Your Profile Details</h4>
+              
+                <ul>
+                    <li>Review your profile details</li>
+
+
+
+                </ul>
+            </div>
+            <div class="add-product">
+                <a href="/Setting/ViewUsers/"><i class="icon-minus"></i>  View Users </a>
+            </div>
+       </div>
+    </div>
+    <div class="form-horizontal border row-border">
+
+        @using (Html.BeginForm("UpdateUser", "Setting", FormMethod.Post, new { name = "ProfileViewModel", id = "ProfileViewModel" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.Id)
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(modelItem => Model.Lastname, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.Lastname, new { htmlAttributes = new { @class = "form-control" } })
+
+                    @Html.ValidationMessageFor(modelItem => Model.Lastname, "", new { @class = "text-danger" })
+                </div>
+
+
+
+                @Html.LabelFor(modelItem => Model.Othernames, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.Othernames, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(modelItem => Model.Othernames, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+
+
+            <div class="form-group">
+
+                @Html.LabelFor(modelItem => Model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <input id="UserName" name="UserName" type="text" value="@Model.UserName" class="form-control required " @{
+                    var st = ""; if (!UserHelper.IsAdminUser()) { st = "readonly= readonly"; }
+                    @st
+                         ;
+
+                }
+     />
+                   
+                    @Html.ValidationMessageFor(modelItem => Model.UserName, "", new { @class = "text-danger" })
+                </div>
+
+
+                @Html.LabelFor(modelItem => Model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.Email, new { htmlAttributes = new { @class = "form-control" } })
+
+                    @Html.ValidationMessageFor(modelItem => Model.Email, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            if (Model.IsEmployee.HasValue && Model.IsEmployee == false)
+            {
+                @Html.HiddenFor(model => model.customer.CustomerId)
+                @Html.HiddenFor(model => model.customer.Email)
+                <div class="form-group">
+                    @Html.LabelFor(modelItem => Model.customer.CompanyName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-4">
+                        @Html.EditorFor(modelItem => Model.customer.CompanyName, new { htmlAttributes = new { @class = "form-control" } })
+
+                        @Html.ValidationMessageFor(modelItem => Model.customer.CompanyName, "", new { @class = "text-danger" })
+                    </div>
+
+                    @Html.LabelFor(modelItem => Model.customer.Address, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-4">
+                        @Html.EditorFor(modelItem => Model.customer.Address, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(modelItem => Model.customer.Address, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+
+            }
+
+
+
+
+
+
+
+
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-12">
+                    <input id="btnSubmit" type="button" value="+ Update Profile" class="btn btn-default btn-success" />
+
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+
+
+
+
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> Change your password  </p>
+        </div>
+    </div>
+    <div class="form-horizontal border row-border">
+        @using (Html.BeginForm("ChangePassword", "Setting", FormMethod.Post, new { name = "ResetPasswordViewModel", id = "ResetPasswordViewModel" }))
+        {
+            <div class="form-group">
+                @Html.LabelFor(modelItem => Model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.UserName, new { htmlAttributes = new { @class = "form-control" } })
+
+                    @Html.ValidationMessageFor(modelItem => Model.UserName, "", new { @class = "text-danger" })
+                </div>
+
+                @Html.LabelFor(modelItem => Model.Password, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.Password, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(modelItem => Model.Password, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-12">
+                    <input id="btnChangePassword" type="button" value="+ Update Password" class="btn btn-default btn-success" />
+
+                </div>
+            </div>
+
+
+        }
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> Change your User Role  </p>
+        </div>
+    </div>
+    <div class="form-horizontal border row-border">
+        @using (Html.BeginForm("RoleAddToUser", "Setting", FormMethod.Post, new { name = "ResetRoleModel", id = "ResetRoleModel" }))
+        {
+            <div class="form-group">
+                @Html.LabelFor(modelItem => Model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.UserName, new { htmlAttributes = new { @class = "form-control" } })
+
+                    @Html.ValidationMessageFor(modelItem => Model.UserName, "", new { @class = "text-danger" })
+                </div>
+
+
+                @Html.LabelFor(m=>m.RoleName,"Role", new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <select id="RoleName" name="RoleName" class=" form-control col-lg-2 " rel="sample" multiple>
+                        <option>Select </option>
+
+                        @foreach (var item in ViewBag.Roles)
+                        {
+
+
+
+
+                            <!option @if (@Model.RoleName.Contains(@item.Value)) { var st = " selected = selected"; @st ; }
+                                    value="@item.Value">
+
+                                @item.Text
+                            </!option>
+                        }
+
+
+                        }
+                    </select>
+
+                    @*@Html.EditorFor(model => model.UnitMeasure, new { htmlAttributes = new { @class = "form-control" } })*@
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-12">
+                    <input id="btnUpdateRole" type="button" value="+ Update Role" class="btn btn-default btn-success" />
+
+                </div>
+            </div>
+
+
+        }
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> Remove  User Role  </p>
+        </div>
+    </div>
+    <div class="form-horizontal border row-border">
+        @using (Html.BeginForm("DeleteRoleForUser", "Setting", FormMethod.Post, new { name = "DeleteRoleModel", id = "DeleteRoleModel" }))
+        {
+            <div class="form-group">
+                @Html.LabelFor(modelItem => Model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(modelItem => Model.UserName, new { htmlAttributes = new { @class = "form-control" } })
+
+                    @Html.ValidationMessageFor(modelItem => Model.UserName, "", new { @class = "text-danger" })
+                </div>
+
+              @Html.LabelFor(m => m.RoleName, "Role:", new { @class = "control-label col-md-2" })
+               
+                <div class="col-md-4">
+
+                    <select id="RoleName" name="RoleName" class=" form-control col-lg-2 " rel="sample" multiple>
+                        <option>Select </option>
+
+                        @foreach (var item in ViewBag.Roles)
+                        {
+
+
+
+
+                            <!option @if (@Model.RoleName.Contains(@item.Value)) { var st = " selected = selected"; @st ; }
+                                    value="@item.Value">
+
+                                @item.Text
+                            </!option>
+                        }
+
+
+                        }
+                    </select>
+
+                    @*@Html.EditorFor(model => model.UnitMeasure, new { htmlAttributes = new { @class = "form-control" } })*@
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-12">
+                    <input id="btnRemoveRole" type="button" value="+ Remove Role" class="btn btn-default btn-success" />
+
+                </div>
+            </div>
+
+
+        }
+    </div>
+
+
+}
+else
+{
+
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> No Records found  </p>
+        </div>
+    </div>
+
+
+
+
+}
+@section script2{
+
+    <script>
+
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#ProfileViewModel", "Do you want to save the information?",false);  //
+
+        });
+
+        jQuery("#btnChangePassword").click(function () {
+
+
+            SubmitForm("#ResetPasswordViewModel", "Do you want change the password for user: " + $("#UserName").val() + " ?",false);  //
+
+        });
+
+
+        jQuery("#btnUpdateRole").click(function () {
+
+
+            SubmitForm("#ResetRoleModel", "Do you want update the Role for user: " + jQuery("#UserName").val() + " ?",false);  //
+
+        });
+
+
+        jQuery("#btnRemoveRole").click(function () {
+
+
+            SubmitForm("#DeleteRoleModel", "Do you want to remove the Role for user: " + jQuery("#UserName").val() + " ?",false);  //
+
+        });
+
+
+
+    </script>
+
+
+}
+
+
+

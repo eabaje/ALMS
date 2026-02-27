@@ -1,0 +1,17 @@
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.csproj.AssemblyReference.cache
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.AssemblyInfoInputs.cache
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.AssemblyInfo.cs
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.csproj.CoreCompileInputs.cache
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Infrastructure.deps.json
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Infrastructure.runtimeconfig.json
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Infrastructure.dll
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Infrastructure.pdb
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Core.dll
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\bin\Debug\net8.0\ALMS.Core.pdb
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Inf.176CF54A.Up2Date
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.dll
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\refint\ALMS.Infrastructure.dll
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.pdb
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ALMS.Infrastructure.genruntimeconfig.cache
+E:\repo\DotNet\ALMS\ALMS.Infrastructure\obj\Debug\net8.0\ref\ALMS.Infrastructure.dll

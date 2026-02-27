@@ -1,0 +1,170 @@
+﻿@model IEnumerable<ALMS.Core.Models.Approval>
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "Job Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="alert alert-info"><h4>Job Status for Project Ref-@Context.Request.Query["prj"]</h4>  </div>
+    </div>
+
+    <ul class="list-inline add-product">
+        <li><a href="#"><i class="icon-plus"></i> Print PDF</a></li>
+        <li><a href="/Job/AddJobReview/?prj=@Context.Request.Query["prj"]"><i class="icon-plus"></i> Review Result</a></li>
+    </ul>
+</div>
+
+@if (Model != null)
+{
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="widget box">
+
+                <div class="widget-content no-padding">
+                    <table class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="150%">
+                        <thead  class="bg-blue-tdhead">
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ProjectId)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.JobStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AssignedTo)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Analysis)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AnalysisMethod)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovalStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovalDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ApprovedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.PercentageComplete)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DaysLeft)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Comment)
+                                </th>
+
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CreatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CreatedOn)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UpdatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UpdatedOn)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @await ViewBag.getProjectTitle(@item.ProjectId)
+                                    </td>
+                                    <td>
+                                        @{
+                                            var s = PageHelper.GetDescription<JobStatus>(item.JobStatus);
+                                        }
+
+                                        @s
+                                    </td>
+                                    <td>
+                                        @await ViewBag.getEmpName(item.AssignedTo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Analysis)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AnalysisMethod)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApprovalStatus)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApprovalDate)
+                                    </td>
+                                    <td>
+                                        @await ViewBag.getEmpName(item.ApprovedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.PercentageComplete)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.DaysLeft)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Comment)
+                                    </td>
+
+                                    <td>
+                                        @await ViewBag.getEmpName(@item.CreatedBy) 
+                                    </td>
+                                    <td>
+                                         @Html.DisplayFor(modelItem => item.CreatedOn)
+                                    </td>
+                                    <td>
+                                        @await ViewBag.getEmpName(@item.UpdatedBy) 
+                                    </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                    </td>
+                                    <td>
+                                        <ul class="table-controls">
+                                            <li><a href="/Job/EditJobApproval/?id=@item.ApprovalId" class="btn btn-sm" title="Edit Job Approval/Tracking Entry "><i class="icon-calendar"></i></a> </li>
+                                            <li><a href="/Job/AddJobResult/?prj=@item.ProjectId" class="btn btn-sm" title="Add/View Job Results"><i class="icon-briefcase"></i></a> </li>
+                                            <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.ApprovalId" rel="Approvals" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+{
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info"><h4>No Records found</h4>  </div>
+        </div>
+    </div>
+
+}

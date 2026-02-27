@@ -1,0 +1,148 @@
+﻿
+@model ALMS.Web.DTO.RegisterViewModel
+
+<!-- REGISTER FORM -->
+<form id="RegisterViewModel"
+      class="ajax-form form-horizontal register-form"
+      action="/Account/Register"
+      method="post"
+      style="display:none;">
+    <h3 class="form-title">Register Company</h3>
+    @Html.AntiForgeryToken()
+    <div class="form-feedback"></div>
+    <div class="alert alert-success" id="registerSuccess" style="display:none;"></div>
+    <div class="alert alert-danger" id="registerError" style="display:none;"></div>
+
+   @*  <div class="form-group">
+        <label>Company Name</label>
+        <input type="text" name="CompanyName" class="form-control" required />
+        <span class="text-danger field-error" data-valmsg-for="CompanyName"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="CompanyName" class="col-sm-3 control-label">Company Name</label>
+        <div class="col-sm-6">
+            <input name="CompanyName" id="CompanyName" type="text" class="form-control" required />
+            <span class="text-danger field-error" data-valmsg-for="CompanyName"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="FirstName" class="col-sm-3 control-label">First Name</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="FirstName" id="FirstName" required />
+            <span class="text-danger field-error" data-valmsg-for="FirstName"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="LastName" class="col-sm-3 control-label">Last Name</label>
+        <div class="col-sm-6">
+            <input type="text" class="form-control" name="LastName" id="LastName" required />
+            <span class="text-danger field-error" data-valmsg-for="LastName"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Email" class="col-sm-3 control-label">Email</label>
+        <div class="col-sm-6">
+            <input name="Email" id="Email" type="email" class="form-control" required />
+            <span class="text-danger field-error" data-valmsg-for="Email"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Phone" class="col-sm-3 control-label">Phone</label>
+        <div class="col-sm-6">
+            <input name="Phone" id="Phone" type="number" class="form-control" />
+            <span class="text-danger field-error" data-valmsg-for="Phone"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Password" class="col-sm-3 control-label">Password</label>
+        <div class="col-sm-6">
+            <input name="Password" id="Password" type="password" class="form-control" required />
+            <span class="text-danger field-error" data-valmsg-for="Password"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="ConfirmPassword" class="col-sm-3 control-label">Confirm Password</label>
+        <div class="col-sm-6">
+            <input name="ConfirmPassword" id="ConfirmPassword" type="password" class="form-control" required />
+            <span class="text-danger field-error" data-valmsg-for="ConfirmPassword"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Address" class="col-sm-3 control-label">Address</label>
+        <div class="col-sm-6">
+            <textarea name="Address" id="Address" class="form-control" rows="3"></textarea>
+        </div>
+    </div>
+
+    <form class="form-horizontal register-form" action="/Account/Register" name="RegisterViewModel" id="RegisterViewModel" method="post" style="display: none;"> 
+        <h3 class="form-title">Register Company</h3>*@
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <div class="input-icon col-lg-12"> <i class="icon-building"></i> <input type="text" name="CompanyName" id="CompanyName" class="form-control" placeholder="Company" title="Company Name" autofocus="autofocus"  required/> </div>
+        </div>
+        <div class="form-group">
+        <div class="input-icon col-lg-6"> <i class="icon-user"></i> <input type="text" name="FirstName" id="FirstName" class="form-control" placeholder="First Name" title="First Name" autofocus="autofocus" data-rule-required="true" required /> </div>
+        <div class="input-icon col-lg-6"> <i class="icon-user"></i> <input type="text" name="LastName" id="LastName" class="form-control" placeholder="Last Name" title="Last Name" autofocus="autofocus" data-rule-required="true" required /> </div>
+        </div>
+
+        <div class="form-group">
+        <div class="input-icon col-lg-6">  <i class="icon-envelope"></i> <input type="text" name="Email" id="Email" class="form-control" placeholder="Email" title="Email" autofocus="autofocus" data-rule-required="true" required /> </div>
+            <div class="input-icon col-lg-6"> <i class="icon-phone"></i> <input type="number" name="Phone" id="Phone" class="form-control" placeholder="Phone" title="Phone" autofocus="autofocus" data-rule-required="true" /> </div>
+        </div>
+
+        <div class="form-group">
+            <div class="input-icon col-lg-6">
+                <i class="icon-lock"></i> <input type="password" name="Passcode" id="Passcode" class="form-control" placeholder="Password" title="Password" data-rule-required="true" />
+
+            </div><div class="input-icon col-lg-6">
+                <i class="icon-ok"></i>
+                <input type="password" name="ConfirmPassword" id="ConfirmPassword" class="form-control " placeholder="Confirm Password" title="Confirm Password" data-rule-required="true" data-msg-required data-rule-equalTo="#Passcode" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="input-icon col-lg-12">
+                <i class="icon-home"></i> <input type="text" name="Address" id="Address" class="form-control" multiple placeholder="Address" autofocus="autofocus" data-rule-required="true" />
+                @*<textarea name="Address" id="Address" class="form-control" placeholder="Fill in your address"></textarea>*@
+            </div>
+        </div> 
+        @* <div class="form-group spacing-top"> 
+            <label class="checkbox">
+                <input type="checkbox" class="uniform" name="remember" data-rule-required="true" data-msg-required="Please accept first.">
+                I agree to the <a href="javascript:void(0);">Terms of Service</a></label> 
+                <label for="remember" class="has-error help-block" generated="true" style="display:none;"></label> </div> 
+                <div class="form-actions"> 
+                    <button type="button" id="btnRegister" class="back btn btn-default pull-left"> <i class="icon-angle-left"></i> Back</i> </button>
+                    <button type="submit" class="submit btn btn-primary pull-right"> Sign Up <i class="icon-angle-right"></i> </button> </div>
+    *@
+
+    
+
+    <div class="form-actions  text-center spacing-top">
+        <label class="checkbox">
+            <input type="checkbox" class="uniform" name="remember" data-rule-required="true" data-msg-required="Please accept first.">
+            I agree to the <a href="javascript:void(0);">Terms of Service</a>
+        </label>
+        <button type="button"
+                class="btn btn-success ajax-submit pull-right"
+                data-form="#RegisterViewModel"
+                data-loading-text="Registering...">
+            Sign Up <i class="fa fa-angle-right"></i>
+        </button>
+        <button type="button"
+                id="btnBackToLogin"
+                class="btn btn-secondary back">
+            <i class="fa fa-arrow-left"></i> Back to Login
+        </button>
+
+    </div>
+</form>
+

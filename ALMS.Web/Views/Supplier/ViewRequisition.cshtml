@@ -1,0 +1,125 @@
+﻿@model IEnumerable<ALMS.Web.DTO.SupplierDTO>
+@*@model IEnumerable<ALMS.Core.Models.Purchase>*@
+
+@{
+    ViewBag.Title = "Purchase List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h4>Requisition Advisory List</h4>
+            <ul>
+                <li>Edit and delete Requisition</li>
+
+
+
+            </ul>
+        </div>
+        <div class="add-product">
+            <a href="/Supplier/AddRequisition/"><i class="icon-plus"></i> Add New Requisition Advisory</a>
+        </div>
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+            <div class="widget-content no-padding">
+                <table class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="150%">
+                    <thead  class="bg-blue-tdhead">
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PurchaseDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AssetId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.SupplierId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Qty)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Price)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.LineTotal)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedOn)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedOn)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PurchaseDate)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AssetId)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SupplierName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Description)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Qty)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Price)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.LineTotal)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                </td>
+                                <td>
+                                    <ul class="table-controls">
+
+                                        <li><a href="/Supplier/EditRequisition/?id=@item.PurchaseId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.PurchaseId" rel="Purchases" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

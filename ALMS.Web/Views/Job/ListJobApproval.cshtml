@@ -1,0 +1,531 @@
+﻿@model ALMS.Web.DTO.ApprovalDTO
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "List Job Approval History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+
+
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/css/plugins/jquery-ui.css")">
+
+
+
+}
+
+
+
+
+<div class="panel-group" id="accordion">
+
+    <div class="panel panel-default">
+        <div class="panel-heading right">
+            <h3 class="panel-title"> <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo"><i class="icon-adn"></i> Add Job Approval </a> </h3>
+        </div>
+        <div id="collapseTwo" class="panel-collapse collapse in">
+            <div class="panel-body">
+
+                @using (Html.BeginForm("AddJobApproval", "Job", FormMethod.Post, new { name = "Job", id = "Job" }))
+
+                {
+                    @Html.AntiForgeryToken()
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-info"><h5>Update the Job Approval status for  Ref- @Model.approvals.ProjectId </h5></div>
+                        </div>
+                    </div>
+
+                    <div class="form-horizontal border row-border">
+                        @Html.Hidden("hdApprovedBy", Model.approvals.ApprovedBy)
+                        @Html.Hidden("hdAssignedTo", Model.approvals.AssignedTo)
+
+                        @Html.HiddenFor(model => model.approvals.CreatedBy)
+                        @Html.HiddenFor(model => model.approvals.CreatedOn)
+
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.ProjectId, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+
+
+                                <input id="ProjectId" name="ProjectId" type="text" value="@Model.approvals.ProjectId" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.ProjectId, "", new { @class = "text-danger" })
+                            </div>
+
+                            @Html.LabelFor(model => model.approvals.JobStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+
+                                @{
+
+                                    IList<SelectListItem> listJobStatus = Enum.GetValues(typeof(JobStatus)).Cast<JobStatus>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                                    SelectList dataJobStatus = new SelectList(listJobStatus, "Value", "Text", Model.approvals.JobStatus);
+
+                                    //multiple="multiple" class="multiple"
+                                }
+                                <select id="JobStatus" name="JobStatus" class="form-control">
+                                    @foreach (SelectListItem option in dataJobStatus)
+                                    {
+                                        var s = (int)Enum.Parse(typeof(JobStatus), @Model.approvals.JobStatus.ToString());
+                                        <!option value="@option.Value" @(option.Value == s.ToString() ? "selected='selected'" : "")>@option.Text</!option>
+
+                                    }
+                                </select>
+
+                                @*  @Html.DropDownList("JobStatus", dataJobStatus as IEnumerable<SelectListItem>, "Select Status", new { @class = "form-control" })*@
+
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.ApprovalStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                @{
+
+                                    IList<SelectListItem> ListApprovalStatus = Enum.GetValues(typeof(ApproveStatus)).Cast<ApproveStatus>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                                    SelectList dataApproveStatus = new SelectList(ListApprovalStatus, "Value", "Text");
+
+                                    //multiple="multiple" class="multiple"
+                                }
+                                <select id="ApprovalStatus" name="ApprovalStatus" class="form-control">
+                                    @foreach (SelectListItem option in dataApproveStatus)
+                                    {
+                                        var t = (int)Enum.Parse(typeof(ApproveStatus), @Model.approvals.ApprovalStatus.ToString());
+
+                                        <!option value="@option.Value" @(option.Value == t.ToString() ? " selected='selected' " : "")>@option.Text</!option>
+
+                                    }
+                                </select>
+
+
+
+                                @Html.ValidationMessageFor(model => model.approvals.ApprovalStatus, "", new { @class = "text-danger" })
+                            </div>
+                            @Html.LabelFor(model => model.approvals.ApprovalDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <div class="input-group date">
+                                    <div class="input-group-addon">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                    <input id="ApprovalDate" name="ApprovalDate" type="text" value="@Model.approvals.ApprovalDate" class="form-control datepicker" />
+
+                                    @Html.ValidationMessageFor(model => model.approvals.ApprovalDate, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.ApprovedBy, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="ApprovedBy" name="ApprovedBy" type="text" value="@ViewBag.getEmpName(@Model.approvals.ApprovedBy)" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.ApprovedBy, "", new { @class = "text-danger" })
+                            </div>
+                            @Html.LabelFor(model => model.approvals.AssignedTo, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="AssignedTo" name="AssignedTo" type="text" value="@ViewBag.getEmpName(@Model.approvals.AssignedTo)" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.AssignedTo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.Analysis, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="Analysis" name="Analysis" type="text" value="@Model.approvals.Analysis" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.Analysis, "", new { @class = "text-danger" })
+                            </div>
+                            @Html.LabelFor(model => model.approvals.AnalysisMethod, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="AnalysisMethod" name="AnalysisMethod" type="text" value="@Model.approvals.AnalysisMethod" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.AnalysisMethod, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.PercentageComplete, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="PercentageComplete" name="PercentageComplete" type="text" value="@Model.approvals.PercentageComplete" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.PercentageComplete, "", new { @class = "text-danger" })
+                            </div>
+                            @Html.LabelFor(model => model.approvals.DaysLeft, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-4">
+                                <input id="DaysLeft" name="DaysLeft" type="text" value="@Model.approvals.DaysLeft" class="form-control" />
+
+                                @Html.ValidationMessageFor(model => model.approvals.DaysLeft, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.approvals.Comment, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <textarea class="form-control  " id="Comment" name="Comment" rows="5"> @Model.approvals.Comment </textarea>
+                                @Html.ValidationMessageFor(model => model.approvals.Comment, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+
+
+
+
+
+                        <div class="form-actions">
+                            <div class="col-sm-offset-6 col-sm-10">
+                                <input id="btnSubmit" type="button" value="+ Update Job Approval History" class="btn btn-default btn-success" />
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                }
+
+
+
+
+            </div>
+            @*<div id="collapseOne" class="panel-collapse collapse in">
+                </div>*@
+        </div>
+
+
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title"> <a class="accordion-toggle" title="Click to view Approval History" data-toggle="collapse" data-parent="#accordion" href="#collapseOne"><i class="icon-archive"></i>  View Approval History </a> </h3>
+            </div>
+            <div id="collapseOne" class="panel-collapse collapse ">
+                <div class="panel-body">
+
+
+
+                    <table class="table table-striped table-bordered table-hover table-checkable " data-horizontal-width="150%">
+                        <thead  class="bg-blue-tdhead">
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.ProjectId)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.JobStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.ApprovalStatus)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.ApprovalDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.ApprovedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.AssignedTo)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.Analysis)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.AnalysisMethod)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.PercentageComplete)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.DaysLeft)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.Comment)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.CreatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.CreatedOn)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.UpdatedBy)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.approvals.UpdatedOn)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Approvals)
+                            {
+                                <tr>
+                                    <td>
+                                        @ViewBag.getProjectTitle(@item.ProjectId)
+
+                                    </td>
+                                    <td>
+                                        @{ var p = PageHelper.GetDescription<JobStatus>(item.JobStatus);
+
+                                        }
+                                        @p
+
+                                    </td>
+                                    <td>
+
+                                        @{ var z = PageHelper.GetDescription<ApproveStatus>(item.ApprovalStatus);
+
+                                        }
+                                        @z
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApprovalDate)
+                                    </td>
+                                    <td>
+                                        @ViewBag.getEmpName(item.ApprovedBy)
+                                    </td>
+                                    <td>
+                                        @ViewBag.getEmpName(item.AssignedTo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Analysis)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AnalysisMethod)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.PercentageComplete)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.DaysLeft)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Comment)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CreatedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CreatedOn)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                    </td>
+                                    <td>
+                                        <ul class="table-controls">
+
+                                            <li><a href="/Job/EditJobApproval/?id=@item.ApprovalId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                                            <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.ApprovalId" rel="Jobs" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+
+                            <tr>
+                                <td colspan="16">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="alert alert-info">  <h5> Job start up Approval</h5>  </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            @foreach (var item2 in Model.Jobs)
+                            {
+                                <tr>
+                                    <td>
+                                        @ViewBag.getProjectTitle(@item2.ProjectId)
+
+                                    </td>
+                                    <td>
+                                        @{ var x = PageHelper.GetDescription<JobStatus>(item2.JobStatus);
+
+                                        }
+                                        @x
+                                    </td>
+                                    <td>
+                                        @{ var w = PageHelper.GetDescription<ApproveStatus>(item2.ApprovalStatus);
+
+                                        }
+                                        @w
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.ApprovalDate)
+                                    </td>
+                                    <td>
+                                        @ViewBag.getEmpName(item2.ApprovedBy)
+                                    </td>
+                                    <td>
+                                        @ViewBag.getEmpName(item2.AssignedTo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.Analysis)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.AnalysisMethod)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.PercentageComplete)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.DaysLeft)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.Comment)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.CreatedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.CreatedOn)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.UpdatedBy)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item2.UpdatedOn)
+                                    </td>
+                                    <td>
+                                        <ul class="table-controls">
+
+                                            <li><a href="/Job/EditJob/?id=@item2.JobId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                                            <li><a href="javascript:void(0);" class="btn btn-sm" id="@item2.JobId" rel="Jobs" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+@section script2{
+
+    <script>
+
+        jQuery("#Job").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#Job", "Do you want to save the information?", false, false);  //
+
+        });
+
+
+
+
+
+        autoCompleteText("#ApprovedBy", '/Custody/AutoCompleteStaff/', "#hdApprovedBy");
+
+        autoCompleteText("#AssignedTo", '/Custody/AutoCompleteStaff/', "#hdAssignedTo");
+
+
+        function autoCompleteText(ele, urlToAction, eleToSaveVal) {
+
+            $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+
+                select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+
+        }
+
+
+
+
+        $('#JobStatus').change(function () {
+            var percentage = $(this).val();
+            switch (percentage) {
+                case '0':
+                    jQuery('#PercentageComplete').val('0');
+                    break;
+                case '1':
+                    jQuery('#PercentageComplete').val('39');
+                    break;
+                case '2':
+                    jQuery('#PercentageComplete').val('59');
+                    break;
+                case '3':
+                    jQuery('#PercentageComplete').val('72');
+                    break;
+                case '4':
+                    jQuery('#PercentageComplete').val('82');
+                    break;
+                case '5':
+                    jQuery('#PercentageComplete').val('100');
+                    break;
+
+            }
+        });
+
+
+
+    </script>
+
+
+}

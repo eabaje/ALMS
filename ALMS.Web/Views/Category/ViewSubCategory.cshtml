@@ -1,0 +1,92 @@
+﻿@model IEnumerable<ALMS.Web.DTO.AssetGroupDTO>
+
+@{
+    ViewBag.Title = "ViewSubCategory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h4>Asset Sub Category List</h4>
+            <ul>
+                <li>Edit and delete Sub Category</li>
+
+
+
+            </ul>
+        </div>
+        <div class="add-product">
+            <a href="/Category/AddSubCategory/"><i class="icon-plus"></i> Add New Lab SubCategory</a>
+        </div>
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+           
+            <div class="widget-content no-padding">
+                <table class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="150%">
+                    <thead  class="bg-blue-tdhead">
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AssetGroupName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AssetSubGroupName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedOn)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedOn)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AssetGroupName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AssetSubGroupName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                </td>
+                                <td>
+                                    <ul class="table-controls">
+
+                                        <li><a href="/Category/EditSubCategory/?id=@item.AssetSubGroupId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.AssetSubGroupId" rel="AssetSubGroups" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

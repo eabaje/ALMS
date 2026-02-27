@@ -1,0 +1,224 @@
+﻿@model ALMS.Web.DTO.CustodyDTO
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+    ---
+    <link href="@Url.Content("~/bootstrap/css/bootstrap.min.css")" rel="stylesheet" media="print" type="text/css" />
+    <!--[if lt IE 9]><link rel="stylesheet" type="text/css" href="plugins/jquery-ui/jquery.ui.1.10.2.ie.css"/><![endif]-->
+    <link href='../../../fonts.googleapis.com/cssda6f.css?family=Open+Sans:400,600,700' rel='stylesheet' type='text/css'>
+
+    <link href="@Url.Content("~/css/style.css")" rel="stylesheet" media="print" type="text/css" />
+    <link href="@Url.Content("~/css/main.css")" rel="stylesheet" media="print" type="text/css" />
+
+    <link href="@Url.Content("~/css/plugins.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/css/error.css")" rel="stylesheet" type="text/css" />
+
+    <link href="@Url.Content("~/css/icons.css")" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="@Url.Content("~/css/fontawesome/font-awesome.min.css")">
+    <link href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/buttons/1.5.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+
+
+</head>
+<body>
+    <h2>Job Result Sheet Form</h2>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info">  Job Result for Project with   Ref- @ViewBag.JobID  |  @Model.ProjectTitle</div>
+
+        </div>
+
+    </div>
+    <div class="well borBox form-horizontal" id="divPrint">
+
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal row-border">
+            @Html.HiddenFor(model => model.JobResultId)
+            @Html.HiddenFor(model => model.CreatedBy)
+            @Html.HiddenFor(model => model.CreatedOn)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+
+                <span style="border-color:transparent;font-weight:bold; font-size:14px" class="control-label col-md-2 ">Job Id</span>
+                <div class="col-md-4">
+                    <span style="border-color:transparent" class="form-control  ">@ViewBag.JobID</span>
+
+                </div>
+
+                @Html.LabelFor(model => model.JobStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @{
+
+                        IList<SelectListItem> list = Enum.GetValues(typeof(JobStatus)).Cast<JobStatus>().Select(x => new SelectListItem { Text = PageHelper.GetDescription(x), Value = ((int)x).ToString() }).ToList();
+
+                        var lblJobstatus = PageHelper.GetDescription(Model.Approval.JobStatus);
+
+                        SelectList data = new SelectList(list, "Value", "Text");
+
+                        //multiple="multiple" class="multiple"
+                    }
+
+
+
+                    <span style="border-color:transparent" class="form-control  ">@lblJobstatus</span>
+
+
+                    @Html.ValidationMessageFor(model => model.JobStatus, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                @Html.LabelFor(model => model.Comment, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    <span style="border-color:transparent;min-height:50px" class="form-control  ">@Model.Comment</span>
+
+
+                </div>
+            </div>
+
+            @if (Model.cocSample.Count() > 0)
+            {
+
+                <div id="result">
+
+                    <div style="width:100%;">
+                        <table id="sample" class="table table-striped table-bordered table-hover">
+                            <thead  class="bg-blue-tdhead">
+                                <tr style="background-color:#eeeeee">
+                                    <th style="width: 20%; text-align: left">
+                                        <strong>Lab Sample ID:</strong>
+                                    </th>
+
+
+                                    <th style="width: 20%; text-align: left">
+                                        Date Sampled
+                                    </th>
+                                    <th style="width: 20%; text-align: left">
+                                        Type of Sample
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var i = 1;
+
+
+                                }
+                                @foreach (var paramSample in Model.cocSample)
+                                {
+
+
+                                    <tr id="tr1">
+                                        <td> <span style="border-color:transparent" class="form-control  ">@paramSample.LabSampleID</span></td>
+                                        <td> <span style="border-color:transparent" class="form-control  ">@paramSample.SampleDate</span></td>
+                                        <td>
+
+
+
+
+                                            @foreach (var item in ViewBag.SampleTypeList)
+                                            {
+
+
+
+
+                                                if (@item.Key == Int32.Parse(paramSample.SampleType))
+                                                {
+
+                                                    <span style="border-color:transparent" class="form-control  "> @item.Value</span>
+                                                }
+
+
+
+
+                                            }
+
+
+
+
+                                        </td>
+
+
+                                    </tr>
+
+                                    <tr>
+                                        <td colspan="3">
+
+                                            <table id="paramter" class="table table-striped table-bordered table-hover">
+                                                <thead  class="bg-blue-tdhead">
+                                                    <tr style="background-color:#eeeeee">
+                                                        <th style="width: 20%; text-align: left">
+                                                            <strong>Parameter</strong>
+                                                        </th>
+
+
+                                                        <th style="width: 20%; text-align: left">
+                                                            Result
+                                                        </th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @{
+                                                        var j = 1;
+
+
+                                                    }
+                                                    @foreach (var Param in Model.cocParameter.Where(n => n.RefID == @paramSample.LabSampleID))
+                                                    {
+
+
+
+                                                        <tr>
+                                                            <td><span style="border-color:transparent" class="form-control  ">@ViewBag.getParameterName(@Param.FieldName)</span></td>
+                                                            <td><span style="border-color:transparent" class="form-control  ">@ViewBag.getParameterResult(@paramSample.LabSampleID, @Param.FieldName)</span></td>
+
+                                                        </tr>
+
+                                                        j += 1;
+
+
+
+                                                    }
+
+
+
+                                                </tbody>
+                                            </table>
+
+
+
+
+                                        </td>
+
+                                    </tr>
+                                    i += 1;
+                                }
+                            </tbody>
+                        </table>
+
+                    </div>
+
+
+
+
+                </div>
+            }
+        </div>
+
+    </div>
+</body>
+</html>
+   

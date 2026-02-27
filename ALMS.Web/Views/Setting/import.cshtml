@@ -1,0 +1,449 @@
+﻿@model IEnumerable<ALMS.Web.DTO.UploadDTO>
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    /**/
+
+    ViewBag.Title = "Upload File for Repository";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/css/plugins/jquery-ui.css")">
+
+    
+  
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info"><h4>Upload File for Repository</h4>  </div>
+    </div>
+</div>
+
+<div class="panel-group" id="accordion">
+
+    <div class="panel panel-default">
+        <div class="panel-heading right">
+            <h3 class="panel-title"> <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo"><i class="icon-adn"></i> Upload File </a> </h3>
+        </div>
+
+
+        <div id="collapseTwo" class="panel-collapse collapse in">
+            <div class="panel-body">
+                <form action="@Url.Action("UploadJobResult", "Setting")" id="UploadFile" name="UploadFile" method="post" enctype="multipart/form-data">
+                    <div class="form-horizontal border row-border">
+                        <hr />
+                        <input id="hdProjectId" name="hdProjectId" type="hidden" value="" class="form-control" />
+
+                      
+                        <input id="hdAction" name="hdAction" type="hidden" value="Add" class="form-control" />
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            <label for="" class="control-label col-md-2">Upload Type</label>
+
+                            <div class="col-md-6">
+                                <select id="ddlUploadType" name="ddlUploadType" class=" form-control  ">
+                                    <option>Select </option>
+                                    <option value="result">Job Result  </option>
+                                    <option value="certificate">Job Certificate </option>
+                                    <option value="other">Others  </option>
+
+
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="" class="control-label col-md-2">Project Ref/Others</label>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control required " id="hdProjectName" name="hdProjectName">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="" class="control-label col-md-2">Upload File</label>
+                            <div class="col-md-6">
+                                <input id="FileToUpload" type="file" name="FileToUpload" class="form-control required" />
+                            </div>
+
+
+                        </div>
+                        <div class="form-group">
+                            <label for="" class="control-label col-md-2">Comment/Description</label>
+                            <div class="col-md-6">
+                                <textarea class="form-control  " id="Comment" name="Comment" rows="5">  </textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+                            <div class="col-sm-offset-6 col-sm-10">
+                                <button id="btnSubmit" class="btn btn-sharp btn-success" type="button">Submit</button>
+
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+
+
+
+
+
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title"> <a class="accordion-toggle" title="Click to view Approval History" data-toggle="collapse" data-parent="#accordion" href="#collapseOne"><i class="icon-archive"></i>  View Upload Archive </a> </h3>
+        </div>
+        <div id="collapseOne" class="panel-collapse collapse ">
+            <div class="panel-body">
+                <table id="tblUpload" class="table table-striped table-bordered table-hover table-checkable " data-horizontal-width="150%">
+                    <thead  class="bg-blue-tdhead">
+
+                        <tr>
+                            <th>
+                                Reference ID
+                            </th>
+                            <th>
+                                File Upload Category
+                            </th>
+                            <th>
+                                File Name
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Comment)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedOn)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedOn)
+                            </th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RefId)
+                                </td>
+                                <td>
+
+                                    @{
+                                        var m = "";
+                                        if (@item.Category == "result")
+                                        {
+                                            m = "Job Result";
+
+                                        }else if (@item.Category == "certificate") { 
+                                        
+                                          m = "Job Certificate";
+                                        }
+
+                                        else {  m = "Others";}
+                                       
+
+                                    }
+                                    @m
+                                </td>
+                                <td>
+                                    @{
+
+                                        var f = "/Uploads/" + PageHelper.RemoveWhitespace(@ViewBag.getProjectTitle(@item.RefId));
+
+                                    }
+                                    <a title="Download File" href="/Setting/DownloadFile/?folder=@f&fName=@item.FileName">
+                                        @Html.DisplayFor(modelItem => item.FileName)
+                                    </a>
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Comment)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                </td>
+                                <td>
+                                    <ul class="table-controls">
+
+                                        <li><a href="javascript:void(0);" id="@item.UploadId" rel="@item.RefId" onclick="UploadJob(this,'@ViewBag.getProjectTitle(@item.RefId)','@item.Category')" class="btn btn-sm" title="Edit Upload Job"><i class="icon-upload"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.UploadId" rel="Uploads" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        }
+
+
+
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="myModal2">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Upload File </h4>
+                </div>
+                @*@using (Html.BeginForm("UploadJobResult", "Job", FormMethod.Post, new { name = "Upload", id = "Upload", enctype="multipart/form-data" }))
+
+                    {*@
+                <form action="@Url.Action("UploadJobResult", "Setting")" id="Upload" name="Upload" enctype="multipart/form-data">
+                    <div class="modal-body">
+
+
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal row-border">
+                            <input id="hdUploadPrj" name="hdUploadPrj" type="hidden" value="" class="form-control" />
+                            <input id="hdPrjName" name="hdPrjName" type="hidden" value="" class="form-control" />
+                            <input id="hdUploadId" name="hdUploadId" type="hidden" value="" class="form-control" />
+                            <input id="hdAction" name="hdAction" type="hidden" value="Edit" class="form-control" />
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+
+                                <label class="col-md-4 control-label">File Upload Type:</label>
+                                <div class="col-md-8">
+
+
+                                    <select id="UploadType" name="UploadType" class=" form-control  ">
+                                        <option>Select </option>
+                                        <option value="result">Job Result  </option>
+                                        <option value="certificate">Job Certificate </option>
+
+
+                                    </select>
+
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">File Upload:</label>
+                                <div class="col-md-8">
+                                    <input type="file" id="FileUpload" name="FileUpload">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <input id="btnUpload" type="button" value="Upload File" class="btn btn-success" />
+                    </div>
+                </form>
+
+                @*}*@
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+
+
+@section script2{
+    <script>
+
+         $(document).ready( function() {
+                initTable();
+                //tableActions();
+                } );
+
+        function initTable () {
+                return $('#tblUpload').dataTable( {
+                            "sDom": "<'row-fluid'<'span6'l><'span6'f>r>t<'row-fluid'<'span6'i><'span6'p>>",
+                             "retrieve": true,
+                            "lengthChange": false,
+                             "pageLength": 50,
+                            "sWrapper": "dataTables_wrapper form-inline",
+	                        "sPaginationType": "bootstrap",
+	                        "oLanguage": {
+		                                "sLengthMenu": "_MENU_ records per page"
+	                                }
+                                } );
+                            }
+ 
+       
+
+        autoCompleteText("#hdProjectName", '/Setting/AutoCompleteProject/', "#hdProjectId");
+
+
+        function autoCompleteText(ele, urlToAction, eleToSaveVal) {
+
+            $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+
+                select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                    //if (i.item.val === "") {
+                    //    $(eleToSaveVal).val($(ele).val());
+                    //     alert($(eleToSaveVal).val());
+                    //} else {
+                    //    $(eleToSaveVal).val(i.item.val);
+                       
+                    //}
+
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+
+        }
+
+
+
+
+
+
+        jQuery("#UploadFile").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitFormUpload("#UploadFile", "Upload File?");  //
+
+        });
+
+        jQuery("#Upload").validate({
+
+            onsubmit: false
+        });
+        jQuery("#btnUpload").click(function () {
+
+
+            SubmitFormUpload("#Upload", "Do you want to upload file ?");  //
+            jQuery("#myModal2").modal('hide');
+        });
+
+
+
+
+
+
+
+
+
+
+        function UploadJob(e, f,i) {
+            var prj = ""; var Id = "";
+            prj = jQuery(e).attr("rel");
+            Id = jQuery(e).attr("id");
+
+            jQuery('[name=UploadType]').val(i);
+
+        
+
+
+            jQuery(".modal-title").html("Upload File for Project- " + f);
+            jQuery("#hdUploadId").val(Id);
+            jQuery("#hdUploadPrj").val(prj);
+            jQuery("#hdPrjName").val(f);
+            jQuery("#myModal2").modal();
+
+        }
+
+
+        var file_onchange = function () {
+            var input = this; // avoid using 'this' directly
+
+            if (input.files && input.files[0]) {
+                var type = input.files[0].type; // image/jpg, image/png, image/jpeg...
+
+                regex = new RegExp("(.*?)\.(docx|doc|pdf|xlsx|ppt|xls)$");
+
+                if (!(regex.test(type))) {
+                    $(this).val('');
+                    alert('Please select correct file format');
+
+
+                }
+            }
+        };
+
+        $('file').on('change', file_onchange);
+
+
+
+    </script>
+
+}

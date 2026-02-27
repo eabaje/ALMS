@@ -1,0 +1,189 @@
+﻿@model IEnumerable<ALMS.Web.DTO.CustodyDTO>
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "List of Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section script{
+
+    <script type="text/javascript" src="@Url.Content("~/plugins/nestable/jquery.nestable.min.js")"></script>
+
+    <style>
+        .list-down-btn {
+            float: left;
+            color: black;
+            margin-top: 2px;
+            margin-right:10px;
+        }
+
+        .list-group-collapse {
+            overflow: hidden;
+        }
+
+            .list-group-collapse li ul {
+                margin-left: -15px;
+                margin-right: -15px;
+                margin-bottom: -11px;
+                border-radius: 0px;
+            }
+
+            .list-group-collapse li ul {
+                border-radius: 0px !important;
+                margin-top: 8px;
+            }
+
+                .list-group-collapse li ul li {
+                    border-radius: 0px !important;
+                    border-left: none;
+                    border-right: none;
+                    padding-left: 32px;
+                }
+
+        #filterList {
+            display: none;
+        }
+
+        #subgroup {
+            display: none;
+        }
+    </style>
+}
+
+
+
+@if (Model != null)
+{
+
+
+    if (User.IsInRole("Customer"))
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Job Certificate(s)  for user-  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <ul class="list-group list-group-collapse">
+            @foreach (var itemList in Model)
+            {
+                var f = string.IsNullOrEmpty(itemList.ProjectTitle) ? "" : "/Uploads/" + PageHelper.RemoveWhitespace(itemList.ProjectTitle);
+                <li class="list-group-item">
+                    <b> @itemList.ProjectTitle -Ref:@itemList.RefID</b><a href="#" data-toggle="#filterList" class="list-down-btn"><span class="glyphicon glyphicon-chevron-down"></span></a>
+                    <ul class="list-group" id="filterList">
+                        @foreach (var item3 in itemList.Upload)
+                        {
+                            <li class="list-group-item">
+                                <span class="fa-stack">
+                                    <i class="fa fa-square-o fa-stack-1x"></i>
+                                    <i class="fa fa-check fa-stack-1x text-success"></i>
+                                </span>
+                               
+                                <a href="/Setting/DownloadFile/?folder=@f&fName=@item3.FileName" class="list-group-item"> @item3.FileName</a>
+                              
+                            </li>
+                        }
+                    </ul>
+                </li>
+
+            }
+
+        </ul>
+
+
+     
+
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+                @if (string.IsNullOrEmpty(@ViewBag.ClientName))
+                {
+                    <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Job Result(s) </h4></div>
+
+                }
+                else
+                {
+                    <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Jobs Result(s) for user-  @ViewBag.ClientName  </h4></div>
+                }
+
+
+            </div>
+        </div>
+        <ul class="list-group list-group-collapse">
+            @{  var x = 1;}
+            @foreach (var itemList in Model)
+            {
+                var f = string.IsNullOrEmpty(itemList.ProjectTitle) ? "" : "/Uploads/" + PageHelper.RemoveWhitespace(itemList.ProjectTitle);
+                var n = "filterList" + x;
+                <li class="list-group-item">
+                    @itemList.ProjectTitle -Ref:@itemList.RefID<a href="#" data-toggle="#@n" class="list-down-btn"><span class="glyphicon glyphicon-chevron-down"></span></a>
+                    <ul class="list-group" id="@n">
+                        @foreach (var item3 in itemList.Upload.Where(p => p.RefId == itemList.RefID))
+                        {
+                            <li class="list-group-item">
+                                <span class="fa-stack">
+                                    <i class="fa fa-square-o fa-stack-1x"></i>
+                                    <i class="fa fa-check fa-stack-1x text-success"></i>
+                                </span>
+                              
+                                <a href="/Setting/DownloadFile/?folder=@f&fName=@item3.FileName" title="click to download" > @item3.FileName</a>
+                              
+                            </li>
+                        }
+                    </ul>
+                </li>
+                 x++;
+                
+            }
+
+        </ul>
+
+
+
+    }
+
+
+
+
+
+}
+else
+{
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <p class="alert alert-info"> No Record Listing  </p>
+        </div>
+    </div>
+
+
+
+
+}
+
+
+
+@section script2{
+    <script>
+
+        jQuery(document).ready(function () {
+          //  jQuery(".list-down-btn").on('click', function (event) {
+            jQuery(document).on('click', '.list-down-btn', function (event) {
+                event.preventDefault();
+                var target = jQuery(this).attr('data-toggle');
+                jQuery(target).slideToggle();
+                var clicked = event.target;
+                jQuery(clicked).toggleClass("glyphicon-chevron-down  glyphicon-chevron-up");
+            });
+        });
+    </script>
+
+}

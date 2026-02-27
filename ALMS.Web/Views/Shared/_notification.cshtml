@@ -1,0 +1,23 @@
+﻿
+@model ALMS.Web.DTO.NotificationDTO
+    <ul class="notifications demo-slide-in">
+        <li style="display: none;">
+            <div class="col-left"> <span class="label label-danger"><i class="icon-warning-sign"></i></span> </div>
+            <div class="col-right with-margin"> <span class="message">&nbsp; <strong>Alert on Approvals</strong>@Model.ApprovalAlert show here.</span> <span class="time">few seconds ago</span> </div>
+        </li>
+        <li style="display: none;">
+            <div class="col-left"> <span class="label label-info"><i class="icon-envelope"></i></span> </div>
+            <div class="col-right with-margin"> <span class="message">&nbsp;<strong>Alert</strong> on Jobs</span> <span class="time">@Model.JobAlert show here</span> </div>
+        </li>
+      
+            <li>
+                <div class="col-left"> <span class="label label-success"><i class="icon-plus"></i></span> </div>
+                <div class="col-right with-margin"> <span class="message">&nbsp;<strong>Resolved </strong>incidents</span> <span class="time"> @Model.IncidentAlert   show here</span> </div>
+            </li>
+        </ul>
+            
+       
+
+
+
+

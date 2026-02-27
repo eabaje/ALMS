@@ -1,0 +1,237 @@
+﻿@model ALMS.Core.Models.Maintenance
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/css/plugins/jquery-ui.css")">
+
+
+
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info"> <h4>Edit Maintenace information for - @ViewBag.AssetName </h4></div>
+    </div>
+</div>
+
+<div class="well borBox form-horizontal">
+
+    @using (Html.BeginForm("EditMaintenance", "Maintenance", FormMethod.Post, new { name = "Maintenance", id = "Maintenance" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal row-border">
+
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.MaintenanceId)
+            @Html.HiddenFor(model => model.CreatedBy)
+            @Html.HiddenFor(model => model.CreatedOn)
+            @Html.Hidden("Supervisor")
+            @Html.Hidden("Technician")
+            <div class="form-group">
+                @Html.LabelFor(model => model.AssetId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <select id="AssetId" name="AssetId" class=" form-control col-lg-2 ">
+                        <option>Select </option>
+                        @{ var y = "";
+                            if (ViewBag.AssetId != null)
+                            {
+                                 y = @ViewBag.AssetId;
+                            }
+                        }
+                        @foreach (var item in ViewBag.Dropdown)
+                        {
+
+
+                           
+                               
+                                <!option @if (y == @item.Value) { var st = " selected = selected"; @st ; }
+                                        value="@item.Value">
+                                    @item.Text
+                                </!option>
+
+
+                            
+                            
+
+
+                        }
+
+
+                        }
+                    </select>
+                    @Html.ValidationMessageFor(model => model.AssetId, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.MaintenanceDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        @Html.EditorFor(model => model.MaintenanceDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.MaintenanceDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MaintenanceNextDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        @Html.EditorFor(model => model.MaintenanceNextDate, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.MaintenanceNextDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.Technician, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <input type="text" class="form-control  required" id="TechnicianById" value="@ViewBag.Technician">
+                    @Html.ValidationMessageFor(model => model.Technician, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Supervisor, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <input type="text" class="form-control  required" id="SupervisorById" value="@ViewBag.Supervisor">
+                    @Html.ValidationMessageFor(model => model.Supervisor, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.ConditionBefore, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.ConditionBefore, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ConditionBefore, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ConditionAfter, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.ConditionAfter, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ConditionAfter, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.WorkDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.WorkDescription, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.WorkDescription, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Comment, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <textarea class="form-control  " id="Comment" name="Comment" rows="5">@Model.Comment</textarea>
+                    @Html.ValidationMessageFor(model => model.Comment, "", new { @class = "text-danger" })
+                </div>
+
+                @Html.LabelFor(model => model.ActionPoint, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.ActionPoint, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ActionPoint, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="form-actions">
+                <div class="col-sm-offset-6 col-sm-6">
+                    <input id="btnSubmit" type="button" value=" Edit Maintenance " class="btn btn-success" />
+
+                </div>
+            </div>
+        </div>
+    }
+
+
+</div>
+
+@section script2{
+
+    <script>
+
+
+        jQuery("#Maintenance").validate({
+
+            onsubmit: false
+        });
+        //  ValidateForm("form");
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#Maintenance", "Do you want to save the information?", false, true);  //
+
+        });
+
+
+        autoCompleteText("#SupervisorById", '/Custody/AutoCompleteStaff/', "#Supervisor");
+        autoCompleteText("#TechnicianById", '/Custody/AutoCompleteVendor/', "#Technician");
+
+        //GetParameterDropdown();
+        //GetSampleTypeDropdown();
+        //GetPreservationMethodDropdown();
+
+        function autoCompleteText(ele, urlToAction, eleToSaveVal) {
+
+            $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                        }
+                    });
+                },
+
+                select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                },
+                minLength: 0
+            }).focus(function () {
+                $(this).autocomplete("search");
+            });
+
+        }
+
+    </script>
+
+
+
+
+
+}
+

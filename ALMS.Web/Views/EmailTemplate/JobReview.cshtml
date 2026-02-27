@@ -1,0 +1,16 @@
+﻿@model dynamic
+<html>
+<body style="font-family: Arial, sans-serif; color: #333;">
+    <h3>Dear @Model.RecipientName,</h3>
+    <p>
+        Project <strong>@Model.ProjectTitle</strong> (Ref: @Model.ProjectId)
+        was <strong>@Model.ReviewStatus</strong> by @Model.ReviewerName.
+    </p>
+    <p>
+        You can view the project details and comments here:
+        <a href="@Model.CallbackUrl" style="color: #007bff;">View Project Review</a>
+    </p>
+    <p>Regards,<br />The Operations Team</p>
+</body>
+</html>
+

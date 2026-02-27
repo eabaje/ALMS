@@ -1,0 +1,103 @@
+﻿@model Microsoft.AspNetCore.Identity.IdentityRole
+@{
+    ViewBag.Title = "EditRole";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget">
+
+            <div class="widget-content">
+                <div class="panel-group" id="accordion">
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading right">
+                            <h3 class="panel-title"> <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo"><i class="icon-edit"></i> Edit Role </a> </h3>
+                        </div>
+                        <div id="collapseTwo" class="panel-collapse ">
+                            <div class="panel-body">
+
+                                <div class="form-horizontal row-border">
+                                    @using (Html.BeginForm("EditRoles", "Setting", FormMethod.Post, new { name = "tblRole", id = "tblRole" }))
+                                    {
+                                    @Html.AntiForgeryToken()
+                                    <div class="form-horizontal row-border">
+                                        <h5> @ViewBag.Message</h5>
+                                       
+                                        <div class="form-group">
+                                            <label for="RoleName" class="control-label col-md-2">Role name</label>
+
+                                            <div class="col-md-4">
+
+                                                @Html.TextBox("RoleName", @Model.Name, new { @class = "form-control required" })
+                                                <input type="hidden" class="form-control required " id="OldRoleName" name="OldRoleName" value="@Model.Name">
+
+                                            </div>
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <div class="col-md-offset-2 col-md-10">
+                                                
+                                                <button id="btnSubmit" type="button" class="btn btn-success"><i class="icon-edit-sign"></i>&nbsp;  Edit Role</button>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+
+
+                                }
+                                </div>
+
+
+
+
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section script2{
+
+
+
+    <script src="@Url.Content("~/plugins-en/data-table/bootstrap-table.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/tableExport.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/data-table-active.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/bootstrap-table-editable.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/bootstrap-editable.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/bootstrap-table-resizable.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/colResizable-1.5.source.js")"></script>
+    <script src="@Url.Content("~/plugins-en/data-table/bootstrap-table-export.js")"></script>
+
+    <script>
+
+        jQuery("#btnSubmit").click(function () {
+
+
+            SubmitForm("#tblRole", "Do you want to save the information?");  //
+
+        });
+
+
+
+
+    </script>
+
+}

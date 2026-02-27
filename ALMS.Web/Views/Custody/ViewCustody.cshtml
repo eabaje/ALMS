@@ -1,0 +1,227 @@
+﻿@model IEnumerable<ALMS.Web.DTO.CustodyDTO>
+
+@{
+    ViewBag.Title = "View Chain of Custody List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2></h2>
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h4>View Chain of Custody List</h4>
+            <ul>
+                <li>Edit and delete Chain of Custody</li>
+                <li>View Job Samples</li>
+                <li>Add Job Result</li>
+                <li>Track job and Approve</li>
+                <li>Assign Jobs to Personnel</li>
+
+            </ul>
+        </div>
+        <div class="add-product">
+            <a href="/Custody/AddCustody/"><i class="icon-plus"></i> Add New Custody Record</a>
+        </div>
+    </div>
+    
+
+</div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+
+            <div class="widget-content no-padding slimScrollBar">
+                <table id="Custody" class="table table-striped table-bordered table-hover  table-checkable dataTable" data-horizontal-width="100%">
+                    <thead  class="bg-blue-tdhead">
+
+                        <tr>
+                            <th>
+
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.RefID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProjectId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProjectDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProjectTitle)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProjectManager)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ClientName)
+                            </th>
+                           
+                            <th>
+                                @Html.DisplayNameFor(model => model.ContactPerson)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Sampler)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.SampleRecievedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Comment)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CreatedOn)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedBy)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UpdatedOn)
+                            </th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <img src="@Url.Content("~/assets/img/details_open.png")"
+                                         rel="@item.RefID" alt="expand/collapse" title="Click to view samples">
+                                </td>
+                                <td>
+
+                                    <a title="Click to view samples" href="/Custody/CustodySamples/?id=@item.RefID">@Html.DisplayFor(modelItem => item.RefID)</a>
+                                </td>
+                                <td>
+                                    
+                                    <a title="Click to edit custody details" href="/Custody/EditCustody/?id=@item.CoCId">@Html.DisplayFor(modelItem => item.RefID)</a>
+
+                                    
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProjectDate)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProjectTitle)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProjectManager)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ClientName)
+                                </td>
+                               
+                               
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ContactPerson)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Sampler)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SampleRecievedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Comment)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedBy)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UpdatedOn)
+                                </td>
+                                <td>
+                                    <ul class="table-controls">
+
+                                        <li><a href="/Custody/EditCustody/?id=@item.CoCId" class="btn btn-sm" title="Edit Chain of Custody Entry"><i class="icon-pencil"></i></a> </li>
+                                        <li><a href="/Job/AddJobApproval/?prj=@item.RefID" class="btn btn-sm" title="Add Job Approval"><i class="icon-check-sign"></i></a> </li>
+                                        <li><a href="/Job/AddJobResult/?prj=@item.RefID" class="btn btn-sm" title="Add Job Result"><i class="icon-archive"></i></a> </li>
+                                        <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.CoCId" rel="CoCs" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                                    </ul>
+                                </td>
+
+
+
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section script2{
+
+    <script>
+                $(document).ready( function() {
+                initTable();
+                tableActions();
+                } );
+
+        function initTable () {
+                return $('#Custody').dataTable( {
+                            "sDom": "<'row-fluid'<'span6'l><'span6'f>r>t<'row-fluid'<'span6'i><'span6'p>>",
+                             "retrieve": true,
+                             "scrollX": true,
+                            "lengthChange": false,
+                             "pageLength": 50,
+                            "sWrapper": "dataTables_wrapper form-inline",
+	                        "sPaginationType": "bootstrap",
+	                        "oLanguage": {
+		                                "sLengthMenu": "_MENU_ records per page"
+	                                }
+                                } );
+                            }
+ 
+        function tableActions () {
+                      var oTable = initTable();
+ 
+                      $('#Custody tbody td img').click(function () {
+                var nTr = this.parentNode.parentNode;
+                if (this.src.match('details_close')) {
+                    /* This row is already open - close it */
+                    this.src = "@Url.Content("~/assets/img/details_open.png")";
+                    oTable.fnClose(nTr);
+                }
+                else {
+                    /* Open this row */
+                    this.src = "@Url.Content("~/assets/img/details_close.png")";
+                    var Refid = $(this).attr("rel");
+                    //  alert(Refid);
+                    $.get("/Custody/CustodySample/?id=" + Refid, function (Samples) {
+                        //  alert(Samples);
+                        oTable.fnOpen(nTr, Samples, 'details');
+                    });
+                    }
+                });
+
+               }
+
+
+
+
+
+        
+      
+         
+    
+    </script>
+
+
+}

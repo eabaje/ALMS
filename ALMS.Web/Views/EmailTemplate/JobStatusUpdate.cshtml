@@ -1,0 +1,16 @@
+﻿@model ALMS.Web.DTO.EmailDTO
+<!DOCTYPE html>
+<html>
+<body>
+    <p>Dear @Model.RecipientName,</p>
+    <p>
+        The job status for project <strong>@Model.ProjectTitle</strong>
+        (Ref: <strong>@Model.ProjectRef</strong>) has been updated.
+    </p>
+    <p>
+        <a href="@Model.CallbackUrl" title="View Project">Click here</a>
+        to view project details.
+    </p>
+    <p>Regards,<br />@Model.SenderName</p>
+</body>
+</html>

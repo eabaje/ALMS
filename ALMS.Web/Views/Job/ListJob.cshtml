@@ -1,0 +1,101 @@
+﻿@model IEnumerable<ALMS.Web.DTO.CustodyDTO>
+
+@{
+    ViewBag.Title = "List of Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if (Model != null)
+{
+
+
+    if (User.IsInRole("Guest"))
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Jobs  for user-  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                <h4> Projects Lists</h4>
+            </a>
+
+
+            @foreach (var item in Model)
+            {
+            @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+
+
+
+            <a href="/Job/ViewJobSampleResult/?prj=@item.RefID" title="Click to view Job Result" class="list-group-item">
+                <i class="fa fa-check-square" aria-hidden="true"></i>
+                @item.ProjectTitle -Ref:@item.RefID
+            </a>
+
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Jobs  assigned to -  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                <h4> Projects Lists</h4>
+            </a>
+            @foreach (var item in Model)
+            {
+                <div class="row">
+                    @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+                    <span class="col-md-4">
+                        <a href="/Job/AddJobApproval/?prj=@item.RefID" title="Click to view Job Result" class="list-group-item">
+                            <i class="fa fa-check-square" aria-hidden="true"></i>
+                            @item.ProjectTitle -Ref:@item.RefID
+                        </a>
+                    </span>
+                    <span class="col-md-1"><a href="/Job/AddJobResult/?prj=@item.RefID" class="list-group-item" title="Add Job Result"><i class="icon-archive"></i></a></span>
+
+
+                    </div>
+
+                    }
+
+
+
+
+                </div>
+
+
+
+            }
+
+
+
+
+
+            }
+            else
+            {
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="alert alert-info"> No Record Listing  </p>
+                </div>
+            </div>
+
+
+
+
+            }

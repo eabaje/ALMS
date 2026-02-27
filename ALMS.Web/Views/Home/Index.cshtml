@@ -1,0 +1,566 @@
+﻿@using ALMS.Infrastructure.Helper
+@using Microsoft.AspNetCore.Identity;
+@model ALMS.Web.DTO.ReportDTO
+@{
+
+    /**/
+
+    /**/
+
+    ViewBag.Title = "Fluid Laboratory Management System|My dashboard";
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+@section script {
+
+
+    <script src="@Url.Content("~/assets/js/highcharts-2013.js")"></script>
+    <script src="@Url.Content("~/assets/js/exporting-2013.js")"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        if (User.IsInRole("SystemAdmin") || User.IsInRole("LabAdmin") || User.IsInRole("LabWorker"))
+        {
+
+
+            <script type="text/javascript">
+
+
+
+                (function (jQuery)
+                { // encapsulate jQuery
+
+
+                    jQuery(function ()
+                    {
+
+                                @*var colors = Highcharts.getOptions().colors,
+                        categories = [@ViewBag.SeriesOne],
+                        name = 'Asset Groups',
+                        data = [@ViewBag.SeriesTwo];*@
+                                   var colors = Highcharts.getOptions().colors,
+                            categories = [
+                                @{
+                                    var cnt = 0; var i = ""; string[] r = new string[Model.Category.Count];
+                                                   foreach (var cat in Model.Category)
+                                    {
+
+                                        if (cnt < Model.Category.Count)
+                                        {
+
+                                                                   r[cnt] = "\'" + @cat.AssetGroupName + "\',";
+                                            cnt += 1;
+                                            //i+=",";
+                                        }
+
+
+                                    }
+                                    for (int run = 0; run < r.Length; run++)
+                                    {
+                                        if (run == r.Length - 1) { i += r[run].Replace(",", ""); } else { i += r[run]; }
+
+
+                                    }
+
+                                                    @Html.Raw(i)
+                                }
+
+
+
+                                       ],
+                            name = 'Asset Groups',
+                            data = [
+                                @{
+                                    var ct = 0; var j = ""; var qty = 0; var StrCat = ""; var p = ""; string[] rr = new string[Model.SubCategory.Count];
+                                                   foreach (var ss in Model.SubCategory)
+                                    {
+
+
+                                        if (ct < Model.SubCategory.Count)
+                                        {
+                                            qty = @ss.Qty;
+                                                                   StrCat = @ss.Category;
+                                                                   rr[ct] = @ss.AssetSubGroupId;
+
+                                            //i+=",";
+
+
+                                            p += "  { " + "\r\n";
+                                            p += "y: " + @qty + "," + "\r\n";
+                                            p += " color: colors[" + @ct + "]," + "\r\n";
+                                            p += " drilldown: { name:'" + @rr[ct] + "'," + "\r\n";
+                                            p += "  categories:['" + @StrCat + "']," + "\r\n";
+                                            p += "  data:[" + @qty + "]," + "\r\n";
+                                            p += "  color:colors[" + @ct + "] }" + "\r\n";
+                                            p += " }" + "\r\n";
+                                            p += " ," + "\r\n";
+                                        }
+                                        else
+                                        {
+                                            qty = @ss.Qty;
+                                                                   StrCat = @ss.Category;
+                                                                   rr[ct] = @ss.AssetSubGroupId;
+
+                                            //i+=",";
+
+
+                                            p += "  { " + "\r\n";
+                                            p += "y: " + @qty + "," + "\r\n";
+                                            p += " color: colors[" + @ct + "]," + "\r\n";
+                                            p += " drilldown: { name:'" + @rr[ct] + "'," + "\r\n";
+                                            p += "  categories:['" + @StrCat + "']," + "\r\n";
+                                            p += "  data:[" + @qty + "]," + "\r\n";
+                                            p += "  color:colors[" + @ct + "] }" + "\r\n";
+                                            p += " }  " + "\r\n";
+
+                                            ct += 1;
+
+                                        }
+                                    }
+
+
+
+
+
+
+
+                                                  @Html.Raw(p)
+                                }
+            ]
+
+
+
+
+
+
+                        function setChart(name, categories, data, color)
+                        {
+                            chart.xAxis[0].setCategories(categories, false);
+                            chart.series[0].remove(false);
+                            chart.addSeries({
+                                name: name,
+                                data: data,
+                                color: color || 'white'
+                            }, false);
+                            chart.redraw();
+                        }
+
+                        var chart = jQuery('#highchartdiv').highcharts({
+                            chart: {
+                                type: 'column'
+                            },
+                            title: {
+                                text: 'Asset Distribution '
+                            },
+                            subtitle: {
+                                text: 'Click the columns to view Asset Catalogues. Click again to view Asset Groups.'
+                            },
+                            xAxis: {
+                                categories: categories
+                            },
+                            yAxis: {
+                                title: {
+                                    text: 'Number of Items'
+                                }
+                            },
+                            plotOptions: {
+                                column: {
+                                    cursor: 'pointer',
+                                    point: {
+                                        events: {
+                                            click: function ()
+                                            {
+                                                var drilldown = this.drilldown;
+                                                if (drilldown)
+                                                { // drill down
+                                                    setChart(drilldown.name, drilldown.categories, drilldown.data, drilldown.color);
+                                                } else
+                                                { // restore
+                                                    setChart(name, categories, data);
+                                                }
+                                            }
+                                        }
+                                    },
+                                    dataLabels: {
+                                        enabled: true,
+                                        color: colors[0],
+                                        style: {
+                                            fontWeight: 'bold'
+                                        },
+                                        formatter: function ()
+                                        {
+                                            return this.y + '';
+                                        }
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                formatter: function ()
+                                {
+                                    var point = this.point,
+                                        s = this.x + ':<b>' + this.y + ' number</b><br/>';
+                                    if (point.drilldown)
+                                    {
+                                        s += 'Click to view ' + point.category + ' Catalogue';
+                                    } else
+                                    {
+                                        s += 'Click to return to Asset groups';
+                                    }
+                                    return s;
+                                }
+                            },
+                            series: [{
+                                name: name,
+                                data: data,
+                                color: 'white'
+                            }],
+                            exporting: {
+                                enabled: true
+                            }
+                        })
+                            .highcharts(); // return chart
+                    });
+                })(jQuery);
+
+
+
+            </script>
+
+        }
+    }
+
+}
+@if (User.Identity.IsAuthenticated)
+{
+    if (User.IsInRole("SysAdmin") || User.IsInRole("LabAdmin") || User.IsInRole("LabWorker"))
+    {
+        <div class="row">
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-cyan text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-view-dashboard"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("AddCategory", "Category")">Create Asset
+                                Category </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-4 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-success text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-pencil"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("ViewCustody", "Custody")">Create Custody
+                                Form </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            @*<div class="col-md-6 col-lg-2 col-xlg-3">
+                        <div class="card card-hover">
+                            <div class="box bg-warning text-center">
+                                <h1 class="font-light text-white"><i class="mdi mdi-collage"></i></h1>
+                                <h6 class="text-white"><a class="text-white" href="@Url.Action("Index", "Report")">My Reports </a></h6>
+                            </div>
+                        </div>
+                    </div>*@
+            <!-- Column -->
+            <div class="col-md-6 col-lg-4 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-danger text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-collage"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("ViewJobReview", "Job")">Job Review </a>
+                        </h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-info text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-arrow-all"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("Index", "Job")">Job Tracker </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <!-- Column -->
+            <div class="col-md-6 col-lg-4 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-danger text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-relative-scale"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("ViewIncident", "Incident")">Incident
+                                Report </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-info text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-relative-scale"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("Index", "Report")">Pending Task </a>
+                        </h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-cyan text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-pencil"></i></h1>
+                        <h6 class="text-white"><a class="text-white"
+                                href="@Url.Action("ViewRequisition", "Supplier")">Purchase/Requisition </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-success text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-calendar-check"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("ViewSupplier", "Supplier")">Supplier
+                                Information </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <div class="col-md-6 col-lg-2 col-xlg-3">
+                <div class="card card-hover">
+                    <div class="box bg-warning text-center">
+                        <h1 class="font-light text-white"><i class="mdi mdi-relative-scale"></i></h1>
+                        <h6 class="text-white"><a class="text-white" href="@Url.Action("Index", "Report")">My Reports </a></h6>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+        </div>
+
+        <div class="row row-bg">
+            <div class="col-sm-6 col-md-3">
+                <div class="statbox widget box box-shadow">
+                    <div class="widget-content">
+                        <div class="visual cyan">
+                            <div class="statbox-sparkline">30,20,15,30,22,25,26,30,27</div>
+                        </div>
+                        <div class="title">Jobs</div>
+                        <div class="value">@ViewBag.getTotalJobsDone</div> <a class="more" href="javascript:void(0);">View
+                            More <i class="pull-right icon-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="statbox widget box box-shadow">
+                    <div class="widget-content">
+                        <div class="visual green">
+                            <div class="statbox-sparkline">20,30,30,29,22,15,20,30,32</div>
+                        </div>
+                        <div class="title">Incidents</div>
+                        <div class="value">@ViewBag.getTotalIncidents</div> <a class="more" href="javascript:void(0);">View
+                            More <i class="pull-right icon-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3 hidden-xs">
+                <div class="statbox widget box box-shadow">
+                    <div class="widget-content">
+                        <div class="visual yellow"> <i class="icon-wrench"></i> </div>
+                        <div class="title">Total Assets</div>
+                        <div class="value">@ViewBag.getTotalAssets</div> <a class="more" href="javascript:void(0);">View
+                            More <i class="pull-right icon-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3 hidden-xs">
+                <div class="statbox widget box box-shadow">
+                    <div class="widget-content">
+                        <div class="visual red"> <i class="icon-user"></i> </div>
+                        <div class="title">Clients</div>
+                        <div class="value">@ViewBag.getTotalCustomers</div> <a class="more" href="javascript:void(0);">View
+                            More <i class="pull-right icon-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="widget box">
+
+                    <div class="widget-content">
+                        <div class="alert alert-warning"> Job Tracker in percentage </div>
+
+
+
+
+                        @{
+
+                            var strPen = @ViewBag.getPercentageJobDone;
+
+                          
+
+
+          
+
+                        }
+                         @if (strPen == "0")
+                         {
+                            <h6>No Project Listed</h6>
+                            <div class="progress progress-striped active">
+                                <div class="progress-bar progress-bar-success" style="width: 0">0 </div>
+                            </div>
+
+
+                         }
+                        else
+                         {
+                         string[] strPercentage = strPen.Split(',');
+
+                        @for (int j = 0; j < strPercentage.Length; j++)
+                        {
+
+                            string[] strPercentile = strPercentage[j].Split('-');
+
+
+                            <h6>@strPercentile[0]</h6>
+
+                            <div class="progress progress-striped active">
+                                <div class="progress-bar progress-bar-success" style="width: @strPercentile[1]%">@strPercentile[1]%
+                                </div>
+                            </div>
+
+
+                        }
+                       }
+
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-md-6">
+
+                <div id="highchartdiv" style="width: 100%; height: 400px; margin: 0 auto;"></div>
+
+            </div>
+        </div>
+    }
+    else
+    {
+
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="row">
+                    <!-- Column -->
+                    <div class="col-md-6 col-lg-6 col-xlg-3">
+                        <div class="card card-hover">
+                            <div class="box bg-cyan text-center">
+                                <h1 class="font-light text-white"><i class="mdi mdi-view-dashboard"></i></h1>
+                                <h6 class="text-white"><a class="text-white" href="/Job/ListJob/">View Job Status </a></h6>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column -->
+                    <div class="col-md-6 col-lg-6 col-xlg-3">
+                        <div class="card card-hover">
+                            <div class="box bg-success text-center">
+                                <h1 class="font-light text-white"><i class="mdi mdi-pencil"></i></h1>
+                                <h6 class="text-white"><a class="text-white" href="/Job/ViewJobReview/">My Reviews </a></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- Column -->
+                    <div class="col-md-6 col-lg-12 col-xlg-3">
+                        <div class="card card-hover">
+                            <div class="box bg-danger text-center">
+                                <h1 class="font-light text-white"><i class="mdi mdi-collage"></i></h1>
+                                <h6 class="text-white"><a class="text-white" href="/Report/JobResultRpt/">My Reports </a></h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column
+                                    <div class="col-md-6 col-lg-6 col-xlg-3">
+                                        <div class="card card-hover">
+                                            <div class="box bg-info text-center">
+                                                <h1 class="font-light text-white"><i class="mdi mdi-arrow-all"></i></h1>
+                                                <h6 class="text-white"><a class="text-white" href="@Url.Action("Index", "Job")">Job Tracker </a></h6>
+                                            </div>
+                                        </div>
+                                    </div>
+            -->
+                    <!-- Column -->
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="col-md-6">
+                <div class="widget box">
+
+                    <div class="widget-content">
+                        <div class="alert alert-warning"> Job Tracker in percentage </div>
+
+                        @{
+                            var strPen = @ViewBag.getPercentageJobDone;
+                        }
+
+
+                        @if (strPen == "0")
+                        {
+                            <h6>No Project Listed</h6>
+                            <div class="progress progress-striped active">
+                                <div class="progress-bar progress-bar-success" style="width: 0">0 </div>
+                            </div>
+
+
+                        }
+                        else
+                        {
+
+
+
+                            string[] strPercentage = strPen.Split(',');
+
+
+
+
+                            for (int j = 0; j < strPercentage.Length; j++)
+                            {
+
+                                string[] strPercentile = strPercentage[j].Split('-');
+
+
+                                <h6>@strPercentile[0]</h6>
+
+                                <div class="progress progress-striped active">
+                                    <div class="progress-bar progress-bar-success" style="width: @strPercentile[1]%">@strPercentile[1]%
+                                    </div>
+                                </div>
+
+
+                            }
+
+                        }
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+     
+    }
+
+}

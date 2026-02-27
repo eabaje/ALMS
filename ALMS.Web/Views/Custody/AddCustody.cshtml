@@ -1,0 +1,472 @@
+﻿@model ALMS.Web.DTO.CustodyDTO
+
+@{
+    ViewBag.Title = "Chain of Custody Record";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section script{
+
+
+    <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="@Url.Content("~/css/plugins/jquery-ui.css")">
+
+
+
+}
+<h2>Chain of Custody Record</h2>
+<div class="add-product">
+    <a href="/Custody/ViewCustody/"><i class="icon-plus"></i> View Custody Record</a>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <p class="alert alert-info"> Chain of Custody for  Entry  Ref- @ViewBag.ProjectId </p>
+    </div>
+</div>
+<div class="row">
+    @using (Html.BeginForm("AddCustody", "Custody", FormMethod.Post, new { name = "CustodyDTO", id = "CustodyDTO" }))
+
+    {
+        @Html.AntiForgeryToken()
+
+        @*<div class="well borBox form-horizontal">*@
+
+        <div class="form-horizontal border row-border">
+
+            @*<hr />*@
+            @Html.Hidden("ClientName")
+            @Html.Hidden("SampleRecievedBy")
+            @Html.Hidden("ProjectManager")
+
+            @Html.Hidden("hdCount")
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.RefID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.RefID, new { htmlAttributes = new { @class = "form-control required", @Value = @ViewBag.ProjectId } })
+                    @Html.ValidationMessageFor(model => model.RefID, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.ProjectId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+
+                    <input id="ProjectId" name="ProjectId" type="text" value="@ViewBag.ProjectId" class="form-control required" />
+
+                    @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProjectDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <div class="input-group date">
+                        <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        <input type="text" class="form-control col-lg-2 datepicker" name="ProjectDate" id="ProjectDate" size="20">
+                       @*  @Html.EditorFor(model => model.ProjectDate, new { htmlAttributes = new { @class = "form-control datepicker required" } }) *@
+                        @Html.ValidationMessageFor(model => model.ProjectDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                @Html.LabelFor(model => model.ProjectTitle, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.ProjectTitle, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ProjectTitle, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            
+                @Html.LabelFor(model => model.LabQuoteNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.LabQuoteNo, new { htmlAttributes = new { @class = "form-control", @Value = @ViewBag.labNo } })
+                    @Html.ValidationMessageFor(model => model.LabQuoteNo, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.ContactPerson, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.ContactPerson, new { htmlAttributes = new { @class = "form-control required" } })
+                    @Html.ValidationMessageFor(model => model.ContactPerson, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Sampler, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Sampler, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Sampler, "", new { @class = "text-danger" })
+                </div>
+                @Html.LabelFor(model => model.SampleRecievedBy, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    <input type="text" class="form-control required " id="SampleRecievedById" name="SampleRecievedById">
+
+                    @Html.ValidationMessageFor(model => model.SampleRecievedBy, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Comment, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-sm-10">
+                    <textarea class="form-control  " id="Comment" name="Comment" rows="5">  </textarea>
+
+                    @Html.ValidationMessageFor(model => model.Comment, "", new { @class = "text-danger" })
+                </div>
+
+
+            </div>
+            <div style="width:100%; overflow:scroll">
+                <table id="sample" class="table table-striped table-bordered table-hover">
+                    <thead  class="bg-blue-tdhead">
+                    <tr style="background-color:#eeeeee;color:#000">
+                            <th style="width: 155px; text-align: right">
+                                <strong>Lab Sample ID:</strong>
+                            </th>
+
+                            <th>
+                                Client Sample ID
+                            </th>
+                            <th>
+                                Depth
+                            </th>
+                            <th>
+                                Date Sampled
+                            </th>
+                            <th>
+                                Type of Sample
+                            </th>
+                            <th>
+                                Parameter Code
+                            </th>
+                            <th>
+                                Other Parameter Code
+                            </th>
+                            <th>
+                                Sample Cond.
+                            </th>
+                            <th>
+                                Lab Preservation Method
+                            </th>
+                            <th>
+                                comment
+                            </th>
+                            <th>
+                                <i id="addnew" class="icol-add" style="cursor:auto" title="Click to Add New Record"></i>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="tr1">
+                            <td><input id="LabSample" class=" form-control col-lg-2" name="LabSample1" type="text" /></td>
+                            <td><input id="ClientSample" class=" form-control col-lg-2" name="ClientSample1" type="text" /></td>
+                            <td><input id="SampleDepth" class=" form-control col-lg-2" name="SampleDepth1" type="text" /></td>
+                            <td><input id="SampleDate" class=" form-control col-lg-2 datepicker" name="SampleDate1" type="text" /></td>
+                            <td>
+                                <select id="SampleType" name="SampleType1" class=" form-control col-lg-2 " rel="sample">
+                                    <option>Select </option>
+
+                                </select>
+                            </td>
+                            <td>
+                                <select id="Param" name="Param1" multiple class=" form-control col-lg-2 param">
+                                    <option>Select </option>
+
+                                </select>
+                            </td>
+                            <td><input id="OtherParam" class=" form-control col-lg-2" name="OtherParam1" type="text" /></td>
+                            <td><input id="SampleCondition" class=" form-control col-lg-2" name="SampleCondition1" type="text" /></td>
+                            <td>
+                                <select id="PreservationMethod" name="PreservationMethod1" class=" form-control col-lg-2 param">
+                                    <option>Select </option>
+
+                                </select>
+
+                            </td>
+                            <td><textarea id="CommentX" class=" form-control col-lg-2" name="CommentX1"></textarea></td>
+                            <td><a href="#" class="remove"><i class="icon-minus"></i></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+
+            </div>
+
+
+            <p></p>
+
+
+        
+        <div class="form-actions">
+            <div class="col-sm-offset-6 col-sm-10">
+                <input id="btnSubmit" type="button" value="+ Add Custody Record Entry" class="btn btn-default btn-success" />
+
+            </div>
+        </div>
+
+
+        @*</div>*@
+    }
+</div>
+@section script2{
+
+    <script>
+
+      jQuery("#CustodyDTO").validate({
+
+            onsubmit: false
+        });
+          jQuery("#btnSubmit").click(function () {
+
+             
+              SubmitForm("#CustodyDTO", "Do you want to save the information?",false,true);  //
+                    // submitForm("#CustodyDTO", "Do you want to save the information?");  //
+                });
+
+
+
+                @*url: '@Url.Action("/Custody/AutoCompleteCustomer")',*@
+
+                    autoCompleteText("#ClientNameId", '/Custody/AutoCompleteCustomer/', "#ClientName");
+                     autoCompleteText("#ClientNameId", '/Custody/AutoCompleteCustomerCompany/', "#ClientName");
+        
+                autoCompleteText("#ProjectManagerById", '/Custody/AutoCompleteStaff/',"#ProjectManager");
+                autoCompleteText("#SampleRecievedById", '/Custody/AutoCompleteStaff/',"#SampleRecievedBy");
+
+                GetParameterDropdown();
+                GetSampleTypeDropdown();
+                GetPreservationMethodDropdown();
+
+                function autoCompleteText(ele,urlToAction,eleToSaveVal) {
+
+               $(ele).autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: urlToAction,
+                        data: "{ 'prefix': '" + request.term + "'}",
+                        dataType: "json",
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                              return item; //return { label: item.Name, value: item.Name };
+                            }))
+                        },
+                        error: function (response) {
+                          //  alert(response.responseText);
+                        },
+                        failure: function (response) {
+                          //  alert(response.responseText);
+                        }
+                    });
+                },
+
+                 select: function (e, i) {
+                    $(eleToSaveVal).val(i.item.val);
+                },
+                minLength: 0
+                    }).focus(function () {
+                    $(this).autocomplete("search");
+               });
+
+        }
+
+
+
+
+                 $(".datepicker").datepicker({
+                        format: "dd/mm/yyyy"
+                    });
+             $('input[name=LabSample1]').val('LB1-'+'@ViewBag.labId');
+
+                    var newRowNum = 0;
+                     var cloneCount = 1;
+            var regex = /^(.+?)(\d+)$/i;
+            // bind a click event to the "Add" link
+            $('#addnew').click(function() {
+
+                $(".datepicker").datepicker("destroy");
+
+                // increment the counter
+                newRowNum = $("#sample").children('tbody').children('tr').length+1
+            
+               var newRow = $('#sample tbody>tr:last').clone(true).attr('id', 'tr' + newRowNum).insertAfter('#sample tbody>tr:last');
+                cloneCount++;
+             
+
+                $("#hdCount").val(newRowNum)
+             
+
+                // insert a remove link in the last cell
+                $('td:last-child', newRow).html('<a href="" class="remove"><i class="icon-minus"><\/i><\/a>');
+
+             $(".datepicker").datepicker({
+                        format: "dd/mm/yyyy"
+                    });
+                // insert the new row into the table
+                // "before" the Add row
+              //  addRow.before(newRow);
+
+
+
+
+
+                // add the remove function to the new row
+                $('a.remove', newRow).click(function() {
+                    $(this).closest('tr').remove();
+                    return false;
+                });
+
+                $("input[id*='SampleDate']", newRow).each(function(i) {
+                    var newID = 'SampleDate' + newRowNum;//
+                    $(this).attr('id', newID);
+                    $(this).attr('name', newID);
+
+                });
+                 $("input[id*='LabSample']", newRow).each(function(i) {
+                     var newID = 'LabSample' + newRowNum;//
+
+                    $(this).attr('id', newID);
+                     $(this).attr('name', newID);
+                     var cnt = $("#sample").children('tbody').children('tr').length;
+                            $('input[id=' + newID + ']').val('LB'+cnt+'-'+'@ViewBag.labId');
+
+                 });
+
+                 $("input[id*='ClientSample']", newRow).each(function(i) {
+                    var newID = 'ClientSample'+ newRowNum ;
+                     $(this).attr('id', newID);
+                      $(this).attr('name', newID);
+
+                 });
+
+                 $("select[id*='SampleType']", newRow).each(function(i) {
+                    var newID = 'SampleType' + newRowNum ;
+                     $(this).attr('id', newID);
+                      $(this).attr('name', newID);
+
+                 });
+
+                 $("input[id*='SampleDepth']", newRow).each(function(i) {
+                    var newID = 'SampleDepth' + newRowNum ;
+                     $(this).attr('id', newID);
+                      $(this).attr('name', newID);
+
+                 });
+                  $("select[id*='Param']", newRow).each(function(i) {
+                    var newID = 'Param' + newRowNum;
+                    $(this).attr('id', newID);
+                      $(this).attr('name', newID);
+
+                 });
+                 $("input[id*='OtherParam']", newRow).each(function(i) {
+                    var newID = 'OtherParam' + newRowNum;
+                    $(this).attr('id', newID);
+                      $(this).attr('name', newID);
+
+                 });
+
+            $("input[id*='SampleCondition']", newRow).each(function(i) {
+                    var newID = 'SampleCondition' + newRowNum ;
+                $(this).attr('id', newID);
+                 $(this).attr('name', newID);
+
+                 });
+
+            $("select[id*='PreservationMethod']", newRow).each(function(i) {
+                    var newID = 'PreservationMethod'+ newRowNum ;//+ newRowNum
+                $(this).attr('id', newID);
+                 $(this).attr('name', newID);
+
+                 });
+
+            $("input[id*='CommentX']", newRow).each(function(i) {
+                    var newID = 'CommentX' + newRowNum;//+ newRowNum
+                $(this).attr('id', newID);
+                 $(this).attr('name', newID);
+
+                 });
+                // prevent the default click
+                return false;
+            });
+
+            // remove's default rows
+            $('.removeDefault').click(function() {
+                $(this).closest('tr').remove();
+                 $("#hdCount").val(newRowNum--)
+                return false;
+            });
+
+
+
+
+
+
+
+
+
+
+
+
+        function GetParameterDropdown() {
+
+             jQuery.getJSON("/Custody/GetSParameterList", {  }, function (data) {
+                        //$(".param").empty();
+                        jQuery.each(data, function (index, row) {
+                            jQuery("select[name*='Param']").append("<option value='" + row.val + "'>" + row.label + "</option>")
+                        });
+
+                    });
+
+
+
+
+        }
+
+         function GetSampleTypeDropdown() {
+
+            jQuery.getJSON("/Custody/GetSampleTypeList",{ }, function (data) {
+                   //   jQuery("#SampleType").empty();
+                jQuery.each(data, function (index, row) {
+
+                            jQuery("select[name*='SampleType']").append("<option value='" + row.Key + "'>" + row.Value + "</option>")
+                        });
+
+                    });
+
+
+
+
+        }
+
+       function GetPreservationMethodDropdown() {
+
+            jQuery.getJSON("/Custody/GetPreservationMethodList",{ }, function (data) {
+                   //   jQuery("#SampleType").empty();
+                jQuery.each(data, function (index, row) {
+
+                            jQuery("select[name*='PreservationMethod']").append("<option value='" + row.Key + "'>" + row.Value + "</option>")
+                        });
+
+                    });
+
+
+
+
+        }
+
+
+    </script>
+
+
+}
+
+

@@ -1,0 +1,196 @@
+﻿@model IEnumerable<ALMS.Core.Models.JobReview>
+
+@{
+    ViewBag.Title = "List Job Review";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="alert alert-info">
+    <h2>List Job Review</h2>
+    <ul>
+        
+        <li>Click and Load Job Reviews</li>
+        <li>Review your Job Reviews</li>
+        <li>Edit Job reviews</li>
+
+
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="widget box">
+
+        </div>
+        <div class="widget-content no-padding">
+            <table id="JobReview" class="table table-striped table-bordered table-hover table-checkable datatable" data-horizontal-width="150%">
+                <thead  class="bg-blue-tdhead">
+
+                    <tr>
+                        <th>
+                          
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ReviewDate)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.JobId)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Reviewer)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Review)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Comment)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ApprovalStatus)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Accepted)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CreatedBy)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CreatedOn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UpdatedBy)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UpdatedOn)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr>
+                        <td>
+
+
+                            <img src="@Url.Content("~/img/details_open.png")"
+                                 rel="@item.JobId" alt="expand/collapse" title="Click to view Job Reviews">
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ReviewDate)
+                        </td>
+
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.JobId)
+                        </td>
+
+
+
+                        <td>
+
+                            @Html.DisplayFor(modelItem => item.Reviewer)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Review)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Comment)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ApprovalStatus)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Accepted)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CreatedBy)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CreatedOn)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UpdatedBy)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UpdatedOn)
+                        </td>
+                        <td>
+                            <ul class="table-controls">
+
+                                <li><a href="/Job/EditJobReview/?id=@item.JobReviewId" class="btn btn-sm" title="Edit"><i class="icon-pencil"></i></a> </li>
+                                <li><a href="javascript:void(0);" class="btn btn-sm" id="@item.JobReviewId" rel="JobReviews" onclick="delbyUrl(this)" title="Delete"><i class="icon-trash"></i></a> </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@section script2{
+
+    <script>
+                $(document).ready( function() {
+                initTable();
+                tableActions();
+                } );
+
+        function initTable () {
+                return $('#JobReview').dataTable( {
+                            "sDom": "<'row-fluid'<'span6'l><'span6'f>r>t<'row-fluid'<'span6'i><'span6'p>>",
+                             "retrieve": true,
+                            "lengthChange": false,
+                             "pageLength": 50,
+                            "sWrapper": "dataTables_wrapper form-inline",
+	                        "sPaginationType": "bootstrap",
+	                        "oLanguage": {
+		                                "sLengthMenu": "_MENU_ records per page"
+	                                }
+                                } );
+                            }
+
+        function tableActions () {
+                      var oTable = initTable();
+
+                      $('#JobReview tbody td img').click(function () {
+                var nTr = this.parentNode.parentNode;
+                if (this.src.match('details_close')) {
+                    /* This row is already open - close it */
+                    this.src = "@Url.Content("~/img/details_open.png")";
+                    oTable.fnClose(nTr);
+                }
+                else {
+                    /* Open this row */
+                    this.src = "@Url.Content("~/img/details_close.png")";
+                    var Refid = $(this).attr("rel");
+                    //  alert(Refid);
+                    $.get("/Job/ViewJobReview/?prj=" + Refid, function (JobReview) {
+                        //  alert(Samples);
+                        oTable.fnOpen(nTr, JobReview, 'details');
+                    });
+                    }
+                });
+
+               }
+
+
+     
+
+
+
+
+
+
+
+    </script>
+
+
+}
+
+

@@ -1,0 +1,217 @@
+﻿@model IEnumerable<ALMS.Web.DTO.CustodyDTO>
+@using ALMS.Core
+@using ALMS.Infrastructure.Helper
+@{
+    ViewBag.Title = "List of Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section script{
+   
+    <script type="text/javascript" src="@Url.Content("~/plugins/nestable/jquery.nestable.min.js")"></script>
+
+
+}
+
+
+
+
+@if (Model != null)
+{
+
+
+    if (User.IsInRole("Guest"))
+    {
+        <div class="row">
+            <div class="col-md-12">
+
+
+
+                <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Job Result(s) for user-  @ViewBag.ClientName  </h4></div>
+            </div>
+        </div>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                <h4> Projects Lists</h4>
+            </a>
+
+
+
+            @foreach (var item in Model)
+            {
+                //var upload = Model.FirstOrDefault().Upload.Where(p => p.RefId == item.RefID);
+                // var file = upload.Any() != true ? "No File for download" : upload.FirstOrDefault().FileName;
+
+                @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+
+                var f = "/Uploads/" + PageHelper.RemoveWhitespace(@item.ProjectTitle);
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5>
+                           
+                                <i class="fa fa-check-square" aria-hidden="true"></i>
+                                @item.ProjectTitle -Ref:@item.RefID
+                          
+                        </h5>
+                        <div class="dd" id="nestable2">
+                            <ol class="dd-list">
+
+                                <li class="dd-item">
+                                    <div class="dd-handle">Archive</div>
+                                    <ol class="dd-list">
+                                        @foreach (var item2 in item.Upload)
+                                        {
+                                            var x = 1;
+                                            <li class="dd-item" data-id="@x">
+                                                @*<div class="dd-handle">Item 16</div>*@
+                                                <a href="/Setting/DownloadFile/?folder=@f&fName=@item2.FileName" title="Click to download Job Result" class="list-group-item">
+                                                    <i class="fa fa-check-square" aria-hidden="true"></i>
+                                                    @item2.FileName
+                                                </a>
+
+                                            </li>
+                                            x = +1;
+                                        }
+                                    </ol>
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+
+
+
+                    }
+                    else
+                    {
+                    <div class="row">
+                        <div class="col-md-12">
+
+
+
+                            <div class="alert alert-info fade in">  <h4> Below is a list of all Lab Job Result(s)  for user-  @ViewBag.ClientName  </h4></div>
+                        </div>
+                    </div>
+                    <div class="list-group">
+                        <a href="#" class="list-group-item active">
+                            Projects Lists
+                        </a>
+                        @foreach (var item in Model)
+                        {
+                            @*<li><a href="/Job/ViewJobSampleResult/?prj=@item.RefID" class=" " title="Click to view Job Result"><i class="icon-plus"></i>@item.ProjectTitle</a> -Ref:@item.RefID</li>*@
+
+                            var f = "/Uploads/" + PageHelper.RemoveWhitespace(@item.ProjectTitle);
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>
+                                       
+                                            <i class="fa fa-check-square" aria-hidden="true"></i>
+                                            @item.ProjectTitle -Ref:@item.RefID
+                                      
+                                    </h5>
+                                    <div class="dd" id="nestable2">
+                                        <ol class="dd-list">
+
+                                            <li class="dd-item">
+                                                <div class="dd-handle">Archive</div>
+                                                <ol class="dd-list">
+                                                    @foreach (var item2 in item.Upload)
+                                                    {
+                                                        var x = 1;
+                                                        <li class="dd-item" data-id="@x">
+                                                            @*<div class="dd-handle">Item 16</div>*@
+                                                            <a href="/Setting/DownloadFile/?folder=@f&fName=@item2.FileName" title="Click to download Job Result" class="list-group-item">
+                                                                <i class="fa fa-check-square" aria-hidden="true"></i>
+                                                                @item2.FileName
+                                                            </a>
+
+                                                        </li>
+                                                        x = +1;
+                                                    }
+                                                </ol>
+                                            </li>
+                                        </ol>
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    }
+
+
+
+
+
+                    }
+                    else
+                    {
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p class="alert alert-info"> No Record Listing  </p>
+                        </div>
+                    </div>
+
+
+
+
+                    }
+
+
+
+                    @section script2{
+                        <script>
+                            $(document).ready(function () {
+
+                                var updateOutput = function (e) {
+                                    var list = e.length ? e : $(e.target),
+                                        output = list.data('output');
+                                    if (window.JSON) {
+                                        output.val(window.JSON.stringify(list.nestable('serialize')));//, null, 2));
+                                    } else {
+                                        output.val('JSON browser support required for this demo.');
+                                    }
+                                };
+
+                                // activate Nestable for list 1
+                                $('#nestable').nestable({
+                                    group: 1
+                                })
+                                    .on('change', updateOutput);
+
+                                // activate Nestable for list 2
+                                $('#nestable2').nestable({
+                                    group: 1
+                                })
+                                    .on('change', updateOutput);
+                                $('#nestable2').nestable('collapseAll');
+
+                                // output initial serialised data
+                                updateOutput($('#nestable').data('output', $('#nestable-output')));
+                                updateOutput($('#nestable2').data('output', $('#nestable2-output')));
+
+                                $('#nestable-menu').on('click', function (e) {
+                                    var target = $(e.target),
+                                        action = target.data('action');
+                                    if (action === 'expand-all') {
+                                        $('.dd').nestable('expandAll');
+                                    }
+                                    if (action === 'collapse-all') {
+                                        $('.dd').nestable('collapseAll');
+                                    }
+                                });
+
+                                $('#nestable3').nestable();
+
+                            });
+                        </script>
+
+                    }
